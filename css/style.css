@@ -40,6 +40,7 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
     border-bottom: 1px solid rgba(255,255,255,.08);
     position: relative;
     z-index: 10;
@@ -343,10 +344,7 @@ nav a:hover {
     box-shadow: 0 15px 45px rgba(0,0,0,.35);
 }
 
-/* BIGGER PRODUCT PICTURES */
-
-
-/* PRODUCT IMAGE CONTAINER */
+/* PRODUCT IMAGES */
 
 .product-image {
     height: 300px;
@@ -358,57 +356,64 @@ nav a:hover {
     align-items: center;
 }
 
-/* DEFAULT PRODUCT IMAGES */
-
 .product-image img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     padding: 3px;
     transform: scale(1.12);
-    transition: transform 0.5s ease;
+    transition: transform .5s ease;
 }
 
-/* SPECIAL IMAGE ADJUSTMENTS */
-
-.product-card:nth-child(2) .product-image img,
-.product-card:nth-child(3) .product-image img,
-.product-card:nth-child(7) .product-image img,
-.product-card:nth-child(9) .product-image img {
-    object-fit: cover;
-    object-position: center;
-    padding: 0;
-    transform: scale(1.25);
+.product-card:hover .product-image img {
+    transform: scale(1.22);
 }
 
-/* PHONE AND HEADPHONE IMAGES */
+/* PRODUCT CATEGORY LABEL */
 
-.product-card:nth-child(1) .product-image img,
-.product-card:nth-child(8) .product-image img {
-    object-fit: cover;
-    padding: 0;
-    transform: scale(1.08);
+.product-tag {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    padding: 7px 10px;
+    font-size: 8px;
+    letter-spacing: 1px;
+    background: rgba(8,9,16,.85);
+    color: white;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 3px;
+    z-index: 2;
 }
 
-.product-card:nth-child(4) .product-image img {
-    object-fit: cover;
-    object-position: center;
-    padding: 0;
-    transform: scale(1.15);
+/* PRODUCT DETAILS */
+
+.product-info {
+    padding: 24px;
 }
 
-/* HOVER EFFECT */
-
-.product-card:hover .product-image img,
-.product-card:nth-child(4):hover .product-image img {
-    transform: scale(1.32);
+.product-info h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    margin-bottom: 10px;
 }
- 
 
+.product-info p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 21px;
+    line-height: 1.6;
+}
 
+.product-info a {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
 
-
-
+.product-info a:hover {
+    color: var(--purple);
+}
 
 /* PREMIUM SEARCH BAR */
 
@@ -419,11 +424,9 @@ nav a:hover {
     width: 270px;
     height: 46px;
     padding: 0 13px;
-
     background: rgba(12, 17, 30, 0.9);
     border: 1px solid rgba(130, 150, 190, 0.25);
     border-radius: 30px;
-
     box-shadow: 0 0 12px rgba(45, 100, 255, 0.08);
     transition: all 0.35s ease;
 }
@@ -481,12 +484,11 @@ nav a:hover {
     transform: scale(1.12);
 }
 
+/* SEARCH RESULTS */
+
 #products {
     scroll-margin-top: 100px;
 }
-
-
-/* NO PRODUCTS FOUND MESSAGE */
 
 .no-results {
     text-align: center;
@@ -526,12 +528,212 @@ nav a:hover {
         opacity: 0;
         transform: translateY(15px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-#products {
-    scroll-margin-top: 100px;
+/* ABOUT SECTION */
+
+.about-section {
+    text-align: center;
+    padding: 110px 7%;
+    background:
+        radial-gradient(ellipse at center, rgba(75,60,150,.2), transparent 65%);
+}
+
+.about-section > p:last-child,
+.contact-section > p:not(.eyebrow) {
+    max-width: 580px;
+    margin: 25px auto 0;
+    line-height: 1.9;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CONTACT SECTION */
+
+.contact-section {
+    text-align: center;
+    padding: 110px 7%;
+    background: #0c0e17;
+}
+
+.contact-section .primary-button {
+    margin-top: 30px;
+}
+
+.contact-section small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 45px 7%;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.footer-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 13px;
+}
+
+/* TABLETS */
+
+@media(max-width: 1000px) {
+
+    .hero {
+        grid-template-columns: 1fr 1fr;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .hero h1 {
+        font-size: 57px;
+    }
+
+    .hero-visual {
+        min-height: 500px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+
+    nav {
+        display: none;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 65px;
+        text-align: center;
+    }
+
+    .hero-content {
+        margin: auto;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons,
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        min-height: 460px;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* SMALL PHONES */
+
+@media(max-width: 520px) {
+
+    .navbar {
+        padding: 17px 5%;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .nav-button {
+        padding: 11px 13px;
+        font-size: 10px;
+    }
+
+    .search-box {
+        width: 100%;
+        order: 3;
+    }
+
+    .hero {
+        padding: 55px 5% 65px;
+    }
+
+    .hero h1 {
+        font-size: 47px;
+        letter-spacing: -3px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-stats {
+        gap: 18px;
+    }
+
+    .hero-stats small {
+        font-size: 9px;
+    }
+
+    .hero-visual {
+        min-height: 400px;
+    }
+
+    .orbit-one {
+        width: 280px;
+    }
+
+    .orbit-two {
+        width: 330px;
+    }
+
+    .products-section {
+        padding: 75px 5%;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 320px;
+    }
+
+    .hero-caption {
+        font-size: 7px;
+    }
+
+    .about-section,
+    .contact-section {
+        padding: 80px 6%;
+    }
 }
