@@ -323,10 +323,20 @@ document.addEventListener("DOMContentLoaded", function () {
     function submitSearch() {
         searchProducts();
 
-        productsSection.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+       const firstVisibleProduct = Array.from(products)
+    .find(product => product.style.display !== "none");
+
+if (firstVisibleProduct) {
+    firstVisibleProduct.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+} else {
+    noResults.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
     }
 
     searchInput.addEventListener("input", searchProducts);
