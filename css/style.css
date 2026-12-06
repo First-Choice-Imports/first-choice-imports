@@ -707,3 +707,54 @@ footer p {
 #products {
     scroll-margin-top: 100px;
 }
+
+
+/* NO PRODUCTS FOUND MESSAGE */
+
+.no-results {
+    text-align: center;
+    padding: 65px 20px;
+    margin: 30px auto;
+    border: 1px solid rgba(100, 145, 255, 0.2);
+    border-radius: 18px;
+    background: rgba(15, 22, 40, 0.65);
+    animation: resultAppear 0.4s ease;
+}
+
+.no-results-icon {
+    font-size: 55px;
+    color: #78a4ff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px rgba(75, 130, 255, 0.7);
+}
+
+.no-results h3 {
+    color: white;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.no-results p {
+    color: #b8c2d8;
+    margin-bottom: 8px;
+}
+
+.no-results span {
+    color: #78869f;
+    font-size: 13px;
+}
+
+@keyframes resultAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#products {
+    scroll-margin-top: 100px;
+}

@@ -246,6 +246,12 @@
             </div>
         </article>
 
+        <div id="noResults" class="no-results" style="display: none;">
+    <div class="no-results-icon">⌕</div>
+    <h3>No Products Found</h3>
+    <p>We couldn't find what you're looking for.</p>
+    <span>Try another product name or check your spelling.</span>
+</div>
     </div>
 
 </section>
@@ -277,56 +283,76 @@
 
 
 
-
 <script>
-const searchInput = document.getElementById("productSearch");
-const searchButton = document.getElementById("searchButton");
-const clearButton = document.getElementById("clearSearch");
-const productsSection = document.getElementById("products");
-const products = document.querySelectorAll(".product-card");
+document.addEventListener("DOMContentLoaded", function () {
 
-function searchProducts() {
-    const searchValue = searchInput.value.toLowerCase().trim();
-    let foundProducts = 0;
+    const searchInput = document.getElementById("productSearch");
+    const searchButton = document.getElementById("searchButton");
+    const clearButton = document.getElementById("clearSearch");
+    const productsSection = document.getElementById("products");
+    const noResults = document.getElementById("noResults");
+    const products = document.querySelectorAll(".product-card");
 
-    products.forEach(product => {
-        const productText = product.textContent.toLowerCase();
-        const imageText = Array.from(product.querySelectorAll("img"))
-            .map(img => img.alt.toLowerCase())
-            .join(" ");
+    if (!searchInput || !searchButton || !clearButton || !noResults) {
+        console.error("Search elements are missing. Check your HTML IDs.");
+        return;
+    }
 
-        const matches = (productText + " " + imageText).includes(searchValue);
+    function searchProducts() {
+        const searchValue = searchInput.value.toLowerCase().trim();
+        let found = 0;
 
-        product.style.display = matches ? "" : "none";
+        products.forEach(product => {
+            const productName = product.textContent.toLowerCase();
+            const imageAlt = Array.from(product.querySelectorAll("img"))
+                .map(img => img.alt.toLowerCase())
+                .join(" ");
 
-        if (matches) foundProducts++;
-    });
+            const matches = (productName + " " + imageAlt)
+                .includes(searchValue);
 
-    clearButton.style.display = searchInput.value ? "flex" : "none";
+            product.style.display = matches ? "" : "none";
 
-    if (searchValue) {
+            if (matches) found++;
+        });
+
+        noResults.style.display = found === 0 ? "block" : "none";
+        clearButton.style.display = searchValue ? "flex" : "none";
+    }
+
+    function submitSearch() {
+        searchProducts();
+
         productsSection.scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
     }
-}
 
-searchInput.addEventListener("input", searchProducts);
-searchButton.addEventListener("click", searchProducts);
+    searchInput.addEventListener("input", searchProducts);
 
-searchInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
+    searchButton.addEventListener("click", submitSearch);
+
+    searchInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            submitSearch();
+        }
+    });
+
+    clearButton.addEventListener("click", function() {
+        searchInput.value = "";
         searchProducts();
-    }
-});
+        searchInput.focus();
+    });
 
-clearButton.addEventListener("click", function() {
-    searchInput.value = "";
     searchProducts();
-    searchInput.focus();
+
 });
 </script>
+</body>
+
+
+
 
 </body>
 
