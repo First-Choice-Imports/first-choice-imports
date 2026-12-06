@@ -36,15 +36,28 @@
         <a href="#contact">Contact</a>
     </nav>
 
-    <div class="search-box">
-        <input
-            type="search"
-            id="productSearch"
-            placeholder="Search products..."
-            aria-label="Search products"
-        >
-        <button type="button" id="searchButton">⌕</button>
-    </div>
+   
+<div class="search-box">
+    <input
+        type="text"
+        id="productSearch"
+        placeholder="Search products..."
+        aria-label="Search products"
+    >
+
+    <button type="button" id="clearSearch" class="clear-search" aria-label="Clear search">
+        ×
+    </button>
+
+    <button type="button" id="searchButton" class="search-button" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16 16 4 4"></path>
+        </svg>
+    </button>
+</div>
+
 
     <a href="#products" class="nav-button">Explore Store ↗</a>
 </header>
@@ -263,30 +276,50 @@
 </footer>
 
 
+
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-    const searchInput = document.getElementById("productSearch");
-    const searchButton = document.getElementById("searchButton");
-    const products = document.querySelectorAll(".product-card");
+const searchInput = document.getElementById("productSearch");
+const searchButton = document.getElementById("searchButton");
+const clearButton = document.getElementById("clearSearch");
+const products = document.querySelectorAll(".product-card");
 
-    function searchProducts() {
-        const searchValue = searchInput.value.toLowerCase().trim();
+function searchProducts() {
+    const searchValue = searchInput.value.toLowerCase().trim();
 
-        products.forEach(function (product) {
-            const productName = product.querySelector("h3").textContent.toLowerCase();
+    products.forEach(product => {
+        const productText = product.textContent.toLowerCase();
+        const imageText = Array.from(product.querySelectorAll("img"))
+            .map(img => img.alt.toLowerCase())
+            .join(" ");
 
-            if (productName.includes(searchValue)) {
-                product.style.display = "";
-            } else {
-                product.style.display = "none";
-            }
-        });
+        const matches = (productText + " " + imageText).includes(searchValue);
+
+        product.style.display = matches ? "" : "none";
+    });
+
+    clearButton.style.display = searchInput.value ? "flex" : "none";
+}
+
+searchInput.addEventListener("input", searchProducts);
+
+searchButton.addEventListener("click", searchProducts);
+
+searchInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchProducts();
     }
-
-    searchInput.addEventListener("input", searchProducts);
-    searchButton.addEventListener("click", searchProducts);
 });
+
+clearButton.addEventListener("click", function() {
+    searchInput.value = "";
+    searchProducts();
+    searchInput.focus();
+});
+
+searchProducts();
 </script>
+</body>
+
 </body>
 
 </body>
