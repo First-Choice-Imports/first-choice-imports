@@ -882,3 +882,29 @@ footer p {
         letter-spacing: 1.5px;
     }
 }
+
+/* MOBILE TAP MESSAGE */
+
+#mobile-tap-caption {
+    display: none;
+}
+
+@media screen and (max-width: 850px) {
+    #mobile-tap-caption {
+        display: block !important;
+        position: absolute !important;
+        bottom: 15px !important;
+        left: 0 !important;
+        width: 100% !important;
+        text-align: center !important;
+        color: #79baff !important;
+        font-family: 'DM Sans', sans-serif !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        letter-spacing: 2px !important;
+        z-index: 20 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: none !important;
+    }
+}
