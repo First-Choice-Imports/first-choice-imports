@@ -612,3 +612,15 @@ footer p {
     }
 }
 
+/* Make laptop and tablet pictures fill their image areas */
+.product-card:nth-child(2) .product-image img,
+.product-card:nth-child(3) .product-image img {
+    object-fit: cover;
+    padding: 0;
+    transform: scale(1);
+}
+
+.product-card:nth-child(2):hover .product-image img,
+.product-card:nth-child(3):hover .product-image img {
+    transform: scale(1.06);
+}
