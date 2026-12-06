@@ -616,10 +616,13 @@ footer p {
 /* LAPTOP AND TABLET IMAGE ADJUSTMENT */
 
 
+
+/* PRODUCT IMAGE ADJUSTMENTS */
+
 .product-card:nth-child(2) .product-image img,
 .product-card:nth-child(3) .product-image img,
-.product-card:nth-child(9) .product-image img,
-.product-card:nth-child(7) .product-image img {
+.product-card:nth-child(7) .product-image img,
+.product-card:nth-child(9) .product-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -629,12 +632,15 @@ footer p {
     transition: transform 0.4s ease;
 }
 
+/* IMAGE HOVER EFFECT */
+
 .product-card:nth-child(2):hover .product-image img,
 .product-card:nth-child(3):hover .product-image img,
-.product-card:nth-child(9):hover .product-image img,
-.product-card:nth-child(7):hover .product-image img  {
+.product-card:nth-child(7):hover .product-image img,
+.product-card:nth-child(9):hover .product-image img {
     transform: scale(1.32);
 }
+
 
 
 
