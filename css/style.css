@@ -748,3 +748,92 @@ footer p {
         padding: 80px 6%;
     }
 }
+
+
+/* PROFESSIONAL BUTTON ARROWS */
+
+.button-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-left: 8px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 13px;
+    line-height: 1;
+    transition: transform .3s ease, background .3s ease;
+}
+
+.primary-button:hover .button-arrow,
+.secondary-button:hover .button-arrow,
+.nav-button:hover .button-arrow,
+.enquire-link:hover .button-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* PRODUCT ENQUIRY LINKS */
+
+.product-info .enquire-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.product-info .enquire-link:hover {
+    color: var(--purple);
+}
+
+/* MOBILE 3D DISPLAY */
+
+#three-container {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    touch-action: pan-y;
+}
+
+#three-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.mobile-instruction {
+    display: none;
+}
+
+@media(max-width: 600px) {
+    .hero-visual {
+        min-height: 430px;
+        width: 100%;
+    }
+
+    .hero-caption {
+        font-size: 7px;
+    }
+
+    .desktop-instruction {
+        display: none;
+    }
+
+    .mobile-instruction {
+        display: inline;
+    }
+
+    .hero-buttons {
+        align-items: center;
+    }
+
+    .primary-button,
+    .secondary-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+    }
+}
