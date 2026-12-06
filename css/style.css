@@ -634,34 +634,66 @@ footer p {
 
 /* PRODUCT SEARCH BAR */
 
+
+/* PREMIUM SEARCH BAR */
+
 .search-box {
     display: flex;
     align-items: center;
-    background: #151923;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    gap: 10px;
+    width: 250px;
+    height: 44px;
+    padding: 0 15px;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 30px;
-    padding: 5px 12px;
-    width: 220px;
+
+    backdrop-filter: blur(15px);
+    transition: all 0.35s ease;
+}
+
+.search-box:hover {
+    border-color: rgba(90, 140, 255, 0.6);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.search-box:focus-within {
+    border-color: #638cff;
+    box-shadow: 0 0 18px rgba(70, 120, 255, 0.25);
 }
 
 .search-box input {
+    flex: 1;
+    min-width: 0;
     background: transparent;
     border: none;
     outline: none;
-    color: white;
-    width: 100%;
+
+    color: #ffffff;
     font-size: 13px;
+    letter-spacing: 0.3px;
 }
 
 .search-box input::placeholder {
-    color: #999;
+    color: #9299a8;
 }
 
 .search-box button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     background: transparent;
     border: none;
-    color: #ffffff;
-    font-size: 23px;
+    color: #8daaff;
+
+    font-size: 22px;
     cursor: pointer;
+    transition: 0.3s ease;
 }
 
+.search-box button:hover {
+    color: #ffffff;
+    transform: scale(1.12);
+}
