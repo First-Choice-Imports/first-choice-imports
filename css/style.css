@@ -704,3 +704,6 @@ footer p {
     transform: scale(1.12);
 }
 
+#products {
+    scroll-margin-top: 100px;
+}

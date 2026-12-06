@@ -277,14 +277,17 @@
 
 
 
+
 <script>
 const searchInput = document.getElementById("productSearch");
 const searchButton = document.getElementById("searchButton");
 const clearButton = document.getElementById("clearSearch");
+const productsSection = document.getElementById("products");
 const products = document.querySelectorAll(".product-card");
 
 function searchProducts() {
     const searchValue = searchInput.value.toLowerCase().trim();
+    let foundProducts = 0;
 
     products.forEach(product => {
         const productText = product.textContent.toLowerCase();
@@ -295,13 +298,21 @@ function searchProducts() {
         const matches = (productText + " " + imageText).includes(searchValue);
 
         product.style.display = matches ? "" : "none";
+
+        if (matches) foundProducts++;
     });
 
     clearButton.style.display = searchInput.value ? "flex" : "none";
+
+    if (searchValue) {
+        productsSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 }
 
 searchInput.addEventListener("input", searchProducts);
-
 searchButton.addEventListener("click", searchProducts);
 
 searchInput.addEventListener("keydown", function(event) {
@@ -315,9 +326,8 @@ clearButton.addEventListener("click", function() {
     searchProducts();
     searchInput.focus();
 });
-
-searchProducts();
 </script>
+
 </body>
 
 </body>
