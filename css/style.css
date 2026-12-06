@@ -615,6 +615,7 @@ footer p {
 
 /* LAPTOP AND TABLET IMAGE ADJUSTMENT */
 
+
 .product-card:nth-child(2) .product-image img,
 .product-card:nth-child(3) .product-image img,
 .product-card:nth-child(9) .product-image img {
@@ -623,15 +624,16 @@ footer p {
     object-fit: cover;
     object-position: center;
     padding: 0;
-    transform: scale(1.12);
+    transform: scale(1.25);
     transition: transform 0.4s ease;
 }
 
 .product-card:nth-child(2):hover .product-image img,
 .product-card:nth-child(3):hover .product-image img,
-.product-card:nth-child(9):hover .product-image img  {
-    transform: scale(1.17);
+.product-card:nth-child(9):hover .product-image img {
+    transform: scale(1.32);
 }
+
 
 
 
