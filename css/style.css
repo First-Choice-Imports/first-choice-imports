@@ -399,12 +399,11 @@ nav a:hover {
 
 /* HOVER EFFECT */
 
-.product-card:hover .product-image img {
-    transform: scale(1.32);
-}
+.product-card:hover .product-image img,
 .product-card:nth-child(4):hover .product-image img {
     transform: scale(1.32);
 }
+ 
 
 
 
