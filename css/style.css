@@ -1198,3 +1198,57 @@ input[type="file"]::file-selector-button:active {
     transform: scale(0.96);
     box-shadow: 0 0 25px rgba(66, 186, 255, 0.9);
 }
+
+
+/* FIRST CHOICE IMPORTS - STYLISH CHOOSE FILE BUTTON */
+
+#productImage {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border: 1px solid rgba(66, 186, 255, 0.35);
+    border-radius: 14px;
+    background: #10121e;
+    color: #aebbd0;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+#productImage::file-selector-button {
+    padding: 13px 25px;
+    margin-right: 18px;
+    border: 1px solid #42baff;
+    border-radius: 9px;
+    background: linear-gradient(110deg, #168bd5, #8054e8);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#productImage:hover {
+    border-color: #42baff;
+    box-shadow: 0 0 18px rgba(66, 186, 255, 0.25);
+}
+
+#productImage:hover::file-selector-button {
+    background: linear-gradient(110deg, #27b5ff, #a16bff);
+    box-shadow:
+        0 0 12px rgba(66, 186, 255, 0.8),
+        0 0 25px rgba(128, 84, 232, 0.6);
+    transform: translateY(-2px);
+}
+
+#productImage:active::file-selector-button {
+    transform: scale(0.95);
+    box-shadow: 0 0 25px #42baff;
+}
+
+#productImage:focus-visible {
+    outline: 2px solid #42baff;
+    outline-offset: 4px;
+}
+
