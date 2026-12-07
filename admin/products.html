@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management | First Choice Imports</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080910;
+            color: #f5f6ff;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 6%;
+            background: #10121e;
+            border-bottom: 1px solid #292d40;
+        }
+
+        header h1 {
+            color: #54c8ff;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: #999eaf;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .header-actions a,
+        .header-actions button {
+            padding: 11px 16px;
+            border-radius: 7px;
+            border: 1px solid #54c8ff;
+            background: transparent;
+            color: #54c8ff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            font-size: 28px;
+            margin-bottom: 9px;
+        }
+
+        .page-heading p {
+            color: #999eaf;
+            font-size: 14px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 25px;
+            align-items: start;
+        }
+
+        .panel {
+            background: #10121e;
+            border: 1px solid #292d40;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .panel h3 {
+            margin-bottom: 22px;
+            font-size: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #c6cad9;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 19px;
+            border: 1px solid #292d40;
+            border-radius: 7px;
+            background: #080910;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #54c8ff;
+            box-shadow: 0 0 10px rgba(84,200,255,.12);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .upload-area {
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px dashed #54c8ff;
+            border-radius: 9px;
+            background: rgba(84,200,255,.04);
+        }
+
+        .upload-area input {
+            margin: 10px 0 0;
+            padding: 8px;
+        }
+
+        .preview {
+            display: none;
+            width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            margin-top: 12px;
+            border-radius: 8px;
+            background: #080910;
+        }
+
+        .primary-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg,#269ee9,#8054e8);
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .primary-button:hover {
+            box-shadow: 0 0 20px rgba(84,200,255,.35);
+        }
+
+        .primary-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .product-list {
+            display: grid;
+            gap: 13px;
+        }
+
+        .product-item {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding: 13px;
+            border: 1px solid #292d40;
+            border-radius: 10px;
+            background: #080910;
+        }
+
+        .product-item img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            background: #10121e;
+            border-radius: 7px;
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .product-info h4 {
+            font-size: 14px;
+            margin-bottom: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .product-info p {
+            font-size: 12px;
+            color: #999eaf;
+            margin-top: 4px;
+        }
+
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .product-actions button {
+            padding: 7px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 1px solid #54c8ff;
+            background: transparent;
+            color: #54c8ff;
+        }
+
+        .product-actions .delete {
+            color: #ff8585;
+            border-color: #ff8585;
+        }
+
+        .empty-state {
+            color: #999eaf;
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .publish-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #c6cad9;
+            font-size: 13px;
+        }
+
+        .publish-option input {
+            width: auto;
+            margin: 0;
+        }
+
+        @media(max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            header {
+                padding: 17px;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            header h1 {
+                font-size: 16px;
+            }
+
+            .two-columns {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .product-item {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>FIRST CHOICE IMPORTS</h1>
+        <p>PRODUCT MANAGEMENT CENTRE</p>
+    </div>
+
+    <div class="header-actions">
+        <a href="dashboard.html">Dashboard</a>
+        <button id="logoutButton">Sign Out</button>
+    </div>
+</header>
+
+<main>
+
+    <div class="page-heading">
+        <h2>Product Management</h2>
+        <p>Add, update and manage products in your store.</p>
+    </div>
+
+    <div class="layout">
+
+        <section class="panel">
+            <h3 id="formTitle">Add New Product</h3>
+
+            <form id="productForm">
+
+                <label for="name">Product Name *</label>
+                <input id="name" type="text" placeholder="e.g. Samsung Galaxy A05" required>
+
+                <div class="two-columns">
+                    <div>
+                        <label for="category">Category *</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option>Smartphones</option>
+                            <option>Tablets</option>
+                            <option>Laptops</option>
+                            <option>Accessories</option>
+                            <option>Home Appliances</option>
+                            <option>Audio Devices</option>
+                            <option>Printers</option>
+                            <option>Other Electronics</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="brand">Brand</label>
+                        <input id="brand" type="text" placeholder="e.g. Samsung">
+                    </div>
+                </div>
+
+                <label for="model">Model</label>
+                <input id="model" type="text" placeholder="Enter product model">
+
+                <label for="description">Product Description</label>
+                <textarea id="description" placeholder="Describe the product..."></textarea>
+
+                <div class="two-columns">
+                    <div>
+                        <label for="price">Price (₦) *</label>
+                        <input id="price" type="number" min="0" step="0.01" placeholder="0.00" required>
+                    </div>
+
+                    <div>
+                        <label for="stock">Stock Quantity *</label>
+                        <input id="stock" type="number" min="0" step="1" placeholder="0" required>
+                    </div>
+                </div>
+
+                <label for="specifications">Specifications</label>
+                <textarea id="specifications" placeholder="Example: RAM: 4GB&#10;Storage: 64GB&#10;Colour: Black"></textarea>
+
+                <div class="upload-area">
+                    <label for="productImage">Product Image</label>
+                    <p style="color:#999eaf;font-size:12px;">
+                        Choose a JPG, PNG or WebP image (maximum 5MB).
+                    </p>
+                    <input type="file" id="productImage" accept="image/jpeg,image/png,image/webp">
+                    <img id="imagePreview" class="preview" alt="Product preview">
+                </div>
+
+                <label class="publish-option">
+                    <input type="checkbox" id="published" checked>
+                    Publish product on the website
+                </label>
+
+                <button type="submit" class="primary-button" id="saveButton">
+                    Save Product
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelEdit"
+                    class="primary-button"
+                    style="display:none;margin-top:10px;background:#292d40;"
+                >
+                    Cancel Editing
+                </button>
+
+                <p id="message" role="status"></p>
+
+            </form>
+        </section>
+
+        <section class="panel">
+            <h3>Store Products</h3>
+            <div id="productList" class="product-list">
+                <p class="empty-state">Loading products...</p>
+            </div>
+        </section>
+
+    </div>
+
+</main>
+
+<script type="module">
+    import { supabase } from '../js/supabase.js';
+
+    const productForm = document.getElementById('productForm');
+    const productList = document.getElementById('productList');
+    const message = document.getElementById('message');
+    const saveButton = document.getElementById('saveButton');
+    const imageInput = document.getElementById('productImage');
+    const imagePreview = document.getElementById('imagePreview');
+
+    let editingId = null;
+    let existingImageUrl = '';
+
+    async function verifyAdmin() {
+        const { data, error } = await supabase.auth.getUser();
+
+        if (error || !data.user) {
+            window.location.href = 'index.html';
+            return false;
+        }
+
+        const { data: admin, error: adminError } = await supabase
+            .from('admin_users')
+            .select('user_id')
+            .eq('user_id', data.user.id)
+            .maybeSingle();
+
+        if (adminError || !admin) {
+            await supabase.auth.signOut();
+            window.location.href = 'index.html';
+            return false;
+        }
+
+        return true;
+    }
+
+    imageInput.addEventListener('change', () => {
+        const file = imageInput.files[0];
+
+        if (!file) {
+            imagePreview.style.display = 'none';
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            message.textContent = 'Image must be 5MB or smaller.';
+            imageInput.value = '';
+            imagePreview.style.display = 'none';
+            return;
+        }
+
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+            message.textContent = 'Please choose a JPG, PNG or WebP image.';
+            imageInput.value = '';
+            imagePreview.style.display = 'none';
+            return;
+        }
+
+        message.textContent = '';
+
+        imagePreview.src = URL.createObjectURL(file);
+        imagePreview.style.display = 'block';
+    });
+
+    async function uploadImage(file) {
+        if (!file) return existingImageUrl;
+
+        const extension = file.name.split('.').pop().toLowerCase();
+        const filePath = `${crypto.randomUUID()}.${extension}`;
+
+        const { error } = await supabase.storage
+            .from('product-images')
+            .upload(filePath, file, {
+                cacheControl: '3600',
+                upsert: false
+            });
+
+        if (error) throw error;
+
+        const { data } = supabase.storage
+            .from('product-images')
+            .getPublicUrl(filePath);
+
+        return data.publicUrl;
+    }
+
+    function readSpecifications() {
+        const text = document.getElementById('specifications').value.trim();
+
+        if (!text) return {};
+
+        const result = {};
+
+        for (const line of text.split('\n')) {
+            const separator = line.indexOf(':');
+
+            if (separator > 0) {
+                const key = line.slice(0, separator).trim();
+                const value = line.slice(separator + 1).trim();
+
+                if (key && value) result[key] = value;
+            } else if (line.trim()) {
+                throw new Error(
+                    'Please write specifications as Name: Value, one per line.'
+                );
+            }
+        }
+
+        return result;
+    }
+
+    productForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        saveButton.disabled = true;
+        saveButton.textContent = 'Saving product...';
+        message.textContent = '';
+
+        try {
+            const name = document.getElementById('name').value.trim();
+            const category = document.getElementById('category').value;
+            const brand = document.getElementById('brand').value.trim();
+            const model = document.getElementById('model').value.trim();
+            const description = document.getElementById('description').value.trim();
+            const price = Number(document.getElementById('price').value);
+            const stock = Number(document.getElementById('stock').value);
+            const is_published = document.getElementById('published').checked;
+
+            if (!name || !category) {
+                throw new Error('Please enter a product name and category.');
+            }
+
+            if (!Number.isFinite(price) || price < 0 ||
+                !Number.isInteger(stock) || stock < 0) {
+                throw new Error('Enter a valid price and whole-number stock quantity.');
+            }
+
+            const specifications = readSpecifications();
+            const imageUrl = await uploadImage(imageInput.files[0]);
+
+            const productData = {
+                name,
+                category,
+                brand,
+                model,
+                description,
+                price,
+                stock_quantity: stock,
+                image_url: imageUrl,
+                specifications,
+                is_published,
+                updated_at: new Date().toISOString()
+            };
+
+            let result;
+
+            if (editingId) {
+                result = await supabase
+                    .from('products')
+                    .update(productData)
+                    .eq('id', editingId);
+            } else {
+                result = await supabase
+                    .from('products')
+                    .insert(productData);
+            }
+
+            if (result.error) throw result.error;
+
+            message.style.color = '#54c8ff';
+            message.textContent = editingId
+                ? 'Product updated successfully!'
+                : 'Product added successfully!';
+
+            resetForm();
+            await loadProducts();
+
+        } catch (error) {
+            message.style.color = '#ff8585';
+            message.textContent = error.message;
+        } finally {
+            saveButton.disabled = false;
+            saveButton.textContent = editingId ? 'Update Product' : 'Save Product';
+        }
+    });
+
+    function resetForm() {
+        productForm.reset();
+        editingId = null;
+        existingImageUrl = '';
+        imageInput.value = '';
+        imagePreview.removeAttribute('src');
+        imagePreview.style.display = 'none';
+
+        document.getElementById('formTitle').textContent = 'Add New Product';
+        document.getElementById('cancelEdit').style.display = 'none';
+        saveButton.textContent = 'Save Product';
+    }
+
+    document.getElementById('cancelEdit').addEventListener('click', () => {
+        resetForm();
+        message.textContent = '';
+    });
+
+    function editProduct(product) {
+        editingId = product.id;
+        existingImageUrl = product.image_url || '';
+
+        document.getElementById('name').value = product.name || '';
+        document.getElementById('category').value = product.category || '';
+        document.getElementById('brand').value = product.brand || '';
+        document.getElementById('model').value = product.model || '';
+        document.getElementById('description').value = product.description || '';
+        document.getElementById('price').value = product.price ?? 0;
+        document.getElementById('stock').value = product.stock_quantity ?? 0;
+        document.getElementById('published').checked = product.is_published;
+
+        document.getElementById('specifications').value =
+            Object.entries(product.specifications || {})
+                .map(([key, value]) => `${key}: ${value}`)
+                .join('\n');
+
+        imageInput.value = '';
+
+        if (existingImageUrl) {
+            imagePreview.src = existingImageUrl;
+            imagePreview.style.display = 'block';
+        } else {
+            imagePreview.style.display = 'none';
+        }
+
+        document.getElementById('formTitle').textContent = 'Edit Product';
+        document.getElementById('cancelEdit').style.display = 'block';
+        saveButton.textContent = 'Update Product';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteProduct(product) {
+        const confirmed = confirm(
+            `Are you sure you want to delete "${product.name}"?`
+        );
+
+        if (!confirmed) return;
+
+        const { error } = await supabase
+            .from('products')
+            .delete()
+            .eq('id', product.id);
+
+        if (error) {
+            alert('Could not delete product: ' + error.message);
+            return;
+        }
+
+        await loadProducts();
+    }
+
+    async function loadProducts() {
+        productList.innerHTML =
+            '<p class="empty-state">Loading products...</p>';
+
+        const { data, error } = await supabase
+            .from('products')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            productList.innerHTML =
+                '<p class="empty-state">Could not load products: ' +
+                error.message + '</p>';
+            return;
+        }
+
+        if (!data.length) {
+            productList.innerHTML =
+                '<p class="empty-state">No products have been added yet.</p>';
+            return;
+        }
+
+        productList.innerHTML = '';
+
+        data.forEach(product => {
+            const item = document.createElement('article');
+            item.className = 'product-item';
+
+            const img = document.createElement('img');
+            img.alt = product.name;
+            img.src = product.image_url || '';
+            img.onerror = () => {
+                img.style.visibility = 'hidden';
+            };
+
+            const info = document.createElement('div');
+            info.className = 'product-info';
+
+            const name = document.createElement('h4');
+            name.textContent = product.name;
+
+            const price = document.createElement('p');
+            price.textContent = '₦' + Number(product.price).toLocaleString('en-NG');
+
+            const stock = document.createElement('p');
+            stock.textContent = `Stock: ${product.stock_quantity}`;
+
+            const visibility = document.createElement('p');
+            visibility.textContent = product.is_published
+                ? 'Published'
+                : 'Unpublished';
+
+            info.append(name, price, stock, visibility);
+
+            const actions = document.createElement('div');
+            actions.className = 'product-actions';
+
+            const editButton = document.createElement('button');
+            editButton.textContent = 'Edit';
+            editButton.addEventListener('click', () => editProduct(product));
+
+            const deleteButton = document.createElement('button');
+            deleteButton.textContent = 'Delete';
+            deleteButton.className = 'delete';
+            deleteButton.addEventListener('click', () => deleteProduct(product));
+
+            actions.append(editButton, deleteButton);
+            item.append(img, info, actions);
+            productList.appendChild(item);
+        });
+    }
+
+    document.getElementById('logoutButton').addEventListener('click', async () => {
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+            alert(error.message);
+            return;
+        }
+
+        window.location.href = 'index.html';
+    });
+
+    if (await verifyAdmin()) {
+        await loadProducts();
+    }
+</script>
+
+</body>
+</html>
