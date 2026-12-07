@@ -1692,3 +1692,162 @@ input[type="file"]::file-selector-button:active {
         display: none;
     }
 }
+
+
+/* =========================================
+   HOMEPAGE CUSTOMER ACCOUNT SECTION
+========================================= */
+
+.account-welcome {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin: 28px 0 25px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 22px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(22, 29, 48, 0.92),
+        rgba(12, 16, 30, 0.96)
+    );
+
+    border: 1px solid rgba(84, 200, 255, 0.25);
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 18px rgba(84, 200, 255, 0.08),
+        inset 0 0 20px rgba(84, 200, 255, 0.025);
+
+    backdrop-filter: blur(15px);
+    transition: 0.3s ease;
+}
+
+.account-welcome:hover {
+    border-color: rgba(84, 200, 255, 0.55);
+    box-shadow:
+        0 0 25px rgba(84, 200, 255, 0.15),
+        0 0 45px rgba(123, 97, 255, 0.08);
+}
+
+.account-welcome-text {
+    min-width: 200px;
+}
+
+.account-greeting {
+    display: block;
+    color: #ffffff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 14px rgba(84, 200, 255, 0.35);
+}
+
+.account-welcome-text p {
+    max-width: 360px;
+    margin: 7px 0 0;
+    color: #a9b3c7;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.account-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Make sure hidden account buttons stay hidden */
+.account-actions[hidden] {
+    display: none !important;
+}
+
+.account-actions a,
+.account-actions button {
+    min-height: 42px;
+    padding: 11px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.account-login-button,
+.account-dashboard-button {
+    color: #ffffff;
+    background: linear-gradient(110deg, #168bdc, #536dff);
+    border: 1px solid rgba(84, 200, 255, 0.5);
+
+    box-shadow: 0 0 15px rgba(42, 145, 255, 0.2);
+}
+
+.account-signup-button {
+    color: #ffffff;
+    background: linear-gradient(110deg, #6646dc, #a04dff);
+    border: 1px solid rgba(160, 100, 255, 0.5);
+
+    box-shadow: 0 0 15px rgba(142, 76, 255, 0.2);
+}
+
+.account-logout-button {
+    color: #ffb8c0;
+    background: rgba(255, 75, 100, 0.08);
+    border: 1px solid rgba(255, 100, 120, 0.35);
+}
+
+.account-actions a:hover,
+.account-actions button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+    box-shadow:
+        0 0 18px rgba(84, 200, 255, 0.25),
+        0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.account-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .account-welcome {
+        width: 100%;
+        padding: 18px;
+        margin: 22px 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .account-greeting {
+        font-size: 21px;
+    }
+
+    .account-welcome-text p {
+        font-size: 11px;
+    }
+
+    .account-actions {
+        width: 100%;
+    }
+
+    .account-actions a,
+    .account-actions button {
+        flex: 1;
+        padding: 11px 14px;
+    }
+}

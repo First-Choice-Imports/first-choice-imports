@@ -82,6 +82,46 @@
             everyday technology. Quality products. Exceptional value.
         </p>
 
+
+<!-- CUSTOMER ACCOUNT WELCOME -->
+<div class="account-welcome" id="accountWelcome">
+
+    <div class="account-welcome-text">
+        <span class="account-greeting" id="accountGreeting">
+            Hello, Guest!
+        </span>
+
+        <p id="accountMessage">
+            Welcome to First Choice Imports. Sign in or create an account to get started.
+        </p>
+    </div>
+
+    <!-- Shown to visitors who are not logged in -->
+    <div class="account-actions" id="guestAccountActions">
+        <a href="account/login.html" class="account-login-button">
+            Login
+        </a>
+
+        <a href="account/signup.html" class="account-signup-button">
+            Sign Up
+        </a>
+    </div>
+
+    <!-- Shown to customers who are logged in -->
+    <div class="account-actions" id="memberAccountActions" hidden>
+        <a href="account/dashboard.html" class="account-dashboard-button">
+            My Account
+        </a>
+
+        <button type="button" id="homeSignOut" class="account-logout-button">
+            Sign Out
+        </button>
+    </div>
+
+</div>
+<!-- END CUSTOMER ACCOUNT WELCOME -->
+
+
        <div class="hero-buttons">
     <a href="#products" class="primary-button">
         Shop Collection <span class="button-arrow">↗</span>
@@ -406,7 +446,7 @@ if (firstVisibleProduct) {
 </script>
 
 <script type="module" src="js/store.js"></script>
-
+<script type="module" src="js/home-account.js"></script>
 
 </body>
 
