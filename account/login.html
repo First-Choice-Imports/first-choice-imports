@@ -367,80 +367,109 @@
 
     </main>
 
-    <script type="module">
-        import { supabase } from '../js/supabase.js';
+ 
+<script type="module">
+    import { supabase } from '../js/supabase.js';
 
-        const loginForm = document.getElementById('loginForm');
-        const loginButton = document.getElementById('loginButton');
-        const message = document.getElementById('message');
-        const passwordInput = document.getElementById('password');
-        const togglePassword = document.getElementById('togglePassword');
+    const loginForm = document.getElementById('loginForm');
+    const loginButton = document.getElementById('loginButton');
+    const message = document.getElementById('message');
+    const passwordInput = document.getElementById('password');
+    const togglePassword = document.getElementById('togglePassword');
 
-        function showMessage(text, type) {
-            message.textContent = text;
-            message.className = `message ${type}`;
-        }
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = `message ${type}`;
+    }
 
-        togglePassword.addEventListener('click', () => {
-            const isHidden = passwordInput.type === 'password';
+    // Display messages when arriving from signup or email confirmation
+    const params = new URLSearchParams(window.location.search);
 
-            passwordInput.type = isHidden ? 'text' : 'password';
+    if (params.get('registered') === 'true') {
+        showMessage(
+            'Your account has been created! Please check your Gmail and confirm your email address before logging in.',
+            'success'
+        );
+    } else if (params.get('confirmed') === 'true') {
+        showMessage(
+            'Your email has been confirmed. You can now log in to your account.',
+            'success'
+        );
+    }
 
-            togglePassword.setAttribute(
-                'aria-label',
-                isHidden ? 'Hide password' : 'Show password'
+    // Show or hide password
+    togglePassword.addEventListener('click', () => {
+        const isHidden = passwordInput.type === 'password';
+
+        passwordInput.type = isHidden ? 'text' : 'password';
+
+        togglePassword.setAttribute(
+            'aria-label',
+            isHidden ? 'Hide password' : 'Show password'
+        );
+
+        togglePassword.title = isHidden ? 'Hide password' : 'Show password';
+
+        togglePassword.innerHTML = isHidden
+            ? `<svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3l18 18"/>
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a14.8 14.8 0 0 1-3.2 4.1"/>
+                <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10.5 10.5 0 0 0 3.2-.5"/>
+               </svg>`
+            : `<svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+               </svg>`;
+    });
+
+    // Customer login
+    loginForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const email = document.getElementById('email').value.trim();
+        const password = passwordInput.value;
+
+        loginButton.disabled = true;
+        loginButton.textContent = 'LOGGING IN...';
+        message.className = 'message';
+
+        try {
+            const { error } = await supabase.auth.signInWithPassword({
+                email,
+                password
+            });
+
+            if (error) throw error;
+
+            showMessage(
+                'Login successful! Welcome to First Choice Imports.',
+                'success'
             );
 
-            togglePassword.title = isHidden ? 'Hide password' : 'Show password';
+            window.setTimeout(() => {
+                window.location.href = '../index.html';
+            }, 1200);
 
-            togglePassword.innerHTML = isHidden
-                ? `<svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 3l18 18"/>
-                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-                    <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a14.8 14.8 0 0 1-3.2 4.1"/>
-                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10.5 10.5 0 0 0 3.2-.5"/>
-                   </svg>`
-                : `<svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
-                    <circle cx="12" cy="12" r="3"/>
-                   </svg>`;
-        });
+        } catch (error) {
+            let errorMessage = error.message;
 
-        loginForm.addEventListener('submit', async (event) => {
-            event.preventDefault();
-
-            const email = document.getElementById('email').value.trim();
-            const password = passwordInput.value;
-
-            loginButton.disabled = true;
-            loginButton.textContent = 'LOGGING IN...';
-            message.className = 'message';
-
-            try {
-                const { error } = await supabase.auth.signInWithPassword({
-                    email,
-                    password
-                });
-
-                if (error) throw error;
-
-                showMessage('Login successful! Taking you to your account...', 'success');
-
-                window.setTimeout(() => {
-                    window.location.href = 'dashboard.html';
-                }, 1200);
-
-            } catch (error) {
-                showMessage(
-                    error.message || 'Unable to log in. Please try again.',
-                    'error'
-                );
-
-                loginButton.disabled = false;
-                loginButton.textContent = 'LOG IN TO YOUR ACCOUNT';
+            if (error.message.toLowerCase().includes('email not confirmed')) {
+                errorMessage =
+                    'Please confirm your email address using the link sent to your Gmail before logging in.';
             }
-        });
-    </script>
+
+            showMessage(
+                errorMessage || 'Unable to log in. Please try again.',
+                'error'
+            );
+
+            loginButton.disabled = false;
+            loginButton.textContent = 'LOG IN TO YOUR ACCOUNT';
+        }
+    });
+</script>
+
 
 </body>
 </html>
