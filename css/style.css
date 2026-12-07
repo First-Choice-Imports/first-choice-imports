@@ -872,15 +872,6 @@ footer p {
         display: none !important;
     }
 
-    .mobile-instruction {
-        display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-        color: #79baff !important;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 1.5px;
-    }
 }
 
 /* MOBILE TAP MESSAGE */
