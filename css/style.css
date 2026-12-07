@@ -1097,3 +1097,53 @@ footer p {
         padding: 65px 5%;
     }
 }
+
+
+/* FINAL FIX: SEPARATE THE LIVE PRODUCT SECTION */
+
+.live-products-section {
+    display: block !important;
+    clear: both !important;
+    width: 100% !important;
+    margin-top: 150px !important;
+    padding: 100px 6% !important;
+    border-top: 2px solid rgba(66, 186, 255, 0.25);
+    background: #0d101b !important;
+}
+
+.live-products-section .section-heading {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 16px !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin: 0 auto 60px !important;
+}
+
+.live-products-section .section-heading span,
+.live-products-section .section-heading h2,
+.live-products-section .section-heading p {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+.live-products-section .section-heading h2 {
+    font-size: clamp(30px, 4vw, 46px) !important;
+    line-height: 1.2 !important;
+}
+
+.live-products-section .section-heading p {
+    max-width: 600px !important;
+    line-height: 1.8 !important;
+}
+
+@media (max-width: 600px) {
+    .live-products-section {
+        margin-top: 90px !important;
+        padding: 70px 5% !important;
+    }
+}
