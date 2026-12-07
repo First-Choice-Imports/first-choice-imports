@@ -374,14 +374,28 @@
                 <label for="specifications">Specifications</label>
                 <textarea id="specifications" placeholder="Example: RAM: 4GB&#10;Storage: 64GB&#10;Colour: Black"></textarea>
 
-                <div class="upload-area">
-                    <label for="productImage">Product Image</label>
-                    <p style="color:#999eaf;font-size:12px;">
-                        Choose a JPG, PNG or WebP image (maximum 5MB).
-                    </p>
-                    <input type="file" id="productImage" accept="image/jpeg,image/png,image/webp">
-                    <img id="imagePreview" class="preview" alt="Product preview">
-                </div>
+                
+<div class="upload-area">
+    <label for="productImage">Product Image</label>
+
+    <p style="color:#999eaf;font-size:12px;">
+        Choose a JPG, PNG or WebP image (maximum 5MB).
+    </p>
+
+    <label for="productImage" class="custom-upload-button">
+        <span>＋</span> Choose Picture
+    </label>
+
+    <input
+        type="file"
+        id="productImage"
+        accept="image/jpeg,image/png,image/webp"
+        class="hidden-file-input"
+    >
+
+    <img id="imagePreview" class="preview" alt="Product preview">
+</div>
+
 
                 <label class="publish-option">
                     <input type="checkbox" id="published" checked>
