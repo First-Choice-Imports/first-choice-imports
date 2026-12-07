@@ -277,6 +277,22 @@
     </div>
 </div>
 
+<!-- LIVE PRODUCTS FROM SUPABASE -->
+<section class="live-products-section">
+    <div class="section-heading">
+        <span>AVAILABLE PRODUCTS</span>
+        <h2>Our Latest Products</h2>
+        <p>Explore products available from First Choice Imports.</p>
+    </div>
+
+    <div id="liveProductGrid" class="product-grid">
+    </div>
+
+    <p id="liveProductStatus" class="live-product-status">
+        Loading products...
+    </p>
+</section>
+
 <div id="noResults" class="no-results" style="display: none;">
     <div class="no-results-icon">⌕</div>
     <h3>No Products Found</h3>
@@ -388,6 +404,8 @@ if (firstVisibleProduct) {
 
 });
 </script>
+
+<script type="module" src="js/store.js"></script>
 
 
 </body>
