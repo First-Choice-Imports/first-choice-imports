@@ -368,6 +368,7 @@
     </main>
 
  
+
 <script type="module">
     import { supabase } from '../js/supabase.js';
 
@@ -382,17 +383,16 @@
         message.className = `message ${type}`;
     }
 
-    // Display messages when arriving from signup or email confirmation
     const params = new URLSearchParams(window.location.search);
 
     if (params.get('registered') === 'true') {
         showMessage(
-            'Your account has been created! Please check your Gmail and confirm your email address before logging in.',
+            'Account created! Please confirm your email before logging in.',
             'success'
         );
     } else if (params.get('confirmed') === 'true') {
         showMessage(
-            'Your email has been confirmed. You can now log in to your account.',
+            'Your email has been confirmed. You can now log in.',
             'success'
         );
     }
@@ -400,7 +400,6 @@
     // Show or hide password
     togglePassword.addEventListener('click', () => {
         const isHidden = passwordInput.type === 'password';
-
         passwordInput.type = isHidden ? 'text' : 'password';
 
         togglePassword.setAttribute(
@@ -409,21 +408,9 @@
         );
 
         togglePassword.title = isHidden ? 'Hide password' : 'Show password';
-
-        togglePassword.innerHTML = isHidden
-            ? `<svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 3l18 18"/>
-                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-                <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a14.8 14.8 0 0 1-3.2 4.1"/>
-                <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10.5 10.5 0 0 0 3.2-.5"/>
-               </svg>`
-            : `<svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
-                <circle cx="12" cy="12" r="3"/>
-               </svg>`;
     });
 
-    // Customer login
+    // Login and identify the account type
     loginForm.addEventListener('submit', async (event) => {
         event.preventDefault();
 
@@ -431,36 +418,53 @@
         const password = passwordInput.value;
 
         loginButton.disabled = true;
-        loginButton.textContent = 'LOGGING IN...';
-        message.className = 'message';
+        loginButton.textContent = 'CHECKING YOUR ACCOUNT...';
 
         try {
-            const { error } = await supabase.auth.signInWithPassword({
+            const { data, error } = await supabase.auth.signInWithPassword({
                 email,
                 password
             });
 
             if (error) throw error;
 
-            showMessage(
-                'Login successful! Welcome to First Choice Imports.',
-                'success'
-            );
+            // Check whether this user is an administrator
+            const { data: adminRecord, error: adminError } = await supabase
+                .from('admin_users')
+                .select('user_id')
+                .eq('user_id', data.user.id)
+                .maybeSingle();
 
-            window.setTimeout(() => {
-                window.location.href = '../index.html';
-            }, 1200);
-
-        } catch (error) {
-            let errorMessage = error.message;
-
-            if (error.message.toLowerCase().includes('email not confirmed')) {
-                errorMessage =
-                    'Please confirm your email address using the link sent to your Gmail before logging in.';
+            if (adminError) {
+                throw new Error(
+                    'We could not verify your account permissions. Please try again.'
+                );
             }
 
+            if (adminRecord) {
+                showMessage(
+                    'Administrator verified! Opening your admin dashboard...',
+                    'success'
+                );
+
+                setTimeout(() => {
+                    window.location.href = '../admin/dashboard.html';
+                }, 1200);
+
+            } else {
+                showMessage(
+                    'Login successful! Opening your customer account...',
+                    'success'
+                );
+
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1200);
+            }
+
+        } catch (error) {
             showMessage(
-                errorMessage || 'Unable to log in. Please try again.',
+                error.message || 'Unable to log in. Please try again.',
                 'error'
             );
 
@@ -469,6 +473,7 @@
         }
     });
 </script>
+
 
 
 </body>
