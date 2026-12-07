@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | First Choice Imports</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #080910;
+            color: #f5f6ff;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 42px 32px;
+            background: #10121e;
+            border: 1px solid rgba(84, 200, 255, 0.2);
+            border-radius: 18px;
+            box-shadow: 0 0 45px rgba(50, 130, 255, 0.1);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo h1 {
+            font-size: 25px;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #54c8ff, #9665ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            color: #999eaf;
+            font-size: 12px;
+            margin-top: 9px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #999eaf;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            color: #d8dbea;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 21px;
+            border: 1px solid #292d40;
+            border-radius: 8px;
+            background: #080910;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #54c8ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #269ee9, #8054e8);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            min-height: 20px;
+            margin-top: 18px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #ff8585;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 28px;
+            color: #777d91;
+            font-size: 11px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <div class="logo">
+            <h1>FIRST CHOICE IMPORTS</h1>
+            <p>A subsidiary of Catalinx Deriavative</p>
+        </div>
+
+        <h2>Admin Portal</h2>
+        <p class="subtitle">Sign in to manage your business</p>
+
+        <form id="loginForm">
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your admin email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Sign In
+            </button>
+
+            <p id="message" role="alert"></p>
+
+        </form>
+
+        <p class="footer">
+            © 2026 First Choice Imports. Admin access only.
+        </p>
+
+    </main>
+
+    <script type="module">
+        import { supabase } from '../js/supabase.js';
+
+        const loginForm = document.getElementById('loginForm');
+        const loginButton = document.getElementById('loginButton');
+        const message = document.getElementById('message');
+
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = 'Signing in...';
+            message.textContent = '';
+
+            try {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+                if (error) {
+                    throw error;
+                }
+
+                const { data: admin, error: adminError } = await supabase
+                    .from('admin_users')
+                    .select('user_id')
+                    .eq('user_id', data.user.id)
+                    .maybeSingle();
+
+                if (adminError) {
+                    throw adminError;
+                }
+
+                if (!admin) {
+                    await supabase.auth.signOut();
+                    throw new Error('This account does not have administrator access.');
+                }
+
+                window.location.href = 'dashboard.html';
+
+            } catch (error) {
+                message.textContent = error.message;
+                loginButton.disabled = false;
+                loginButton.textContent = 'Sign In';
+            }
+        });
+    </script>
+
+</body>
+</html>
