@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Account | First Choice Imports</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(84,200,255,.07), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(150,101,255,.09), transparent 35%),
+                #080910;
+            color: #f5f6ff;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        header {
+            min-height: 80px;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid rgba(84,200,255,.12);
+            background: rgba(16,18,30,.92);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #54c8ff;
+            text-shadow: 0 0 15px rgba(84,200,255,.5);
+        }
+
+        .logout-button {
+            padding: 12px 23px;
+            border: 1px solid rgba(84,200,255,.4);
+            border-radius: 9px;
+            background: linear-gradient(110deg, rgba(38,158,233,.15), rgba(128,84,232,.15));
+            color: #65d3ff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            transition: .3s ease;
+            box-shadow: 0 0 12px rgba(84,200,255,.06);
+        }
+
+        .logout-button:hover {
+            background: linear-gradient(110deg, #269ee9, #8054e8);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(84,200,255,.3),
+                        0 0 30px rgba(128,84,232,.18);
+        }
+
+        .logout-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        main {
+            width: 86%;
+            max-width: 1100px;
+            margin: 58px auto;
+        }
+
+        .welcome {
+            margin-bottom: 38px;
+        }
+
+        .welcome > span {
+            display: inline-block;
+            color: #54c8ff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            margin-bottom: 10px;
+        }
+
+        .welcome h1 {
+            margin: 7px 0 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(29px, 5vw, 43px);
+            background: linear-gradient(100deg, #ffffff, #80d9ff, #b9a1ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .welcome p {
+            color: #999eaf;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 23px;
+        }
+
+        .dashboard-card {
+            position: relative;
+            min-height: 205px;
+            padding: 30px;
+            overflow: hidden;
+            border: 1px solid rgba(84,200,255,.14);
+            border-radius: 17px;
+            background: linear-gradient(145deg, rgba(23,28,45,.96), rgba(12,15,26,.98));
+            transition: .35s ease;
+        }
+
+        .dashboard-card::before {
+            content: "";
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            right: -70px;
+            top: -70px;
+            border-radius: 50%;
+            background: rgba(84,200,255,.08);
+            filter: blur(30px);
+            transition: .35s ease;
+            pointer-events: none;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(84,200,255,.55);
+            box-shadow: 0 12px 35px rgba(0,0,0,.3),
+                        0 0 22px rgba(84,200,255,.09);
+        }
+
+        .dashboard-card:hover::before {
+            background: rgba(128,84,232,.18);
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 1px solid rgba(84,200,255,.2);
+            border-radius: 13px;
+            background: rgba(84,200,255,.08);
+            font-size: 25px;
+            box-shadow: 0 0 18px rgba(84,200,255,.06);
+        }
+
+        .dashboard-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card p {
+            color: #999eaf;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 19px;
+            color: #54c8ff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .8px;
+            text-decoration: none;
+            transition: .3s ease;
+        }
+
+        a.card-link:hover {
+            color: white;
+            text-shadow: 0 0 12px #54c8ff;
+            transform: translateX(4px);
+        }
+
+        .coming-soon {
+            color: #a89aff;
+            cursor: default;
+        }
+
+        .account-details {
+            margin-top: 30px;
+            padding: 32px;
+            border: 1px solid rgba(84,200,255,.17);
+            border-radius: 17px;
+            background: linear-gradient(145deg, rgba(20,24,40,.96), rgba(12,15,26,.98));
+            box-shadow: 0 12px 40px rgba(0,0,0,.2);
+        }
+
+        .details-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 24px;
+        }
+
+        .details-heading-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: rgba(128,84,232,.12);
+            border: 1px solid rgba(128,84,232,.25);
+            font-size: 20px;
+        }
+
+        .account-details h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+        }
+
+        .details-heading p {
+            margin-top: 5px;
+            color: #999eaf;
+            font-size: 11px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            font-size: 13px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #999eaf;
+        }
+
+        .detail-value {
+            text-align: right;
+            overflow-wrap: anywhere;
+            color: #e8efff;
+            font-weight: 600;
+        }
+
+        #accountStatus {
+            color: #8ce8bd;
+        }
+
+        #pageMessage {
+            margin-top: 20px;
+            color: #ff9999;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        footer {
+            padding: 25px 15px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,.07);
+            color: #697286;
+            font-size: 11px;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                padding: 17px 5%;
+            }
+
+            .logo {
+                font-size: 15px;
+            }
+
+            .logout-button {
+                padding: 10px 15px;
+                font-size: 10px;
+            }
+
+            main {
+                width: 90%;
+                margin: 38px auto;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .dashboard-card {
+                min-height: 180px;
+                padding: 25px;
+            }
+
+            .account-details {
+                padding: 23px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 7px;
+            }
+
+            .detail-value {
+                text-align: left;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">FIRST CHOICE <span>IMPORTS</span></div>
+        <button class="logout-button" id="logoutButton">↗ LOG OUT</button>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <span>MY ACCOUNT</span>
+            <h1 id="welcomeName">Welcome!</h1>
+            <p>Welcome to your personal shopping space. Manage your First Choice Imports account here.</p>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <article class="dashboard-card">
+                <div class="card-icon">🛍️</div>
+                <h2>Continue Shopping</h2>
+                <p>Discover our electronics collection and explore available products.</p>
+                <a href="../index.html#products" class="card-link">EXPLORE PRODUCTS <span>→</span></a>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="card-icon">📦</div>
+                <h2>My Orders</h2>
+                <p>Your order history and purchase details will appear here.</p>
+                <span class="card-link coming-soon">ORDERS COMING SOON</span>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="card-icon">❤️</div>
+                <h2>My Wishlist</h2>
+                <p>Keep track of products you would like to purchase in the future.</p>
+                <span class="card-link coming-soon">WISHLIST COMING SOON</span>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="card-icon">👤</div>
+                <h2>Account Information</h2>
+                <p>View the details connected to your First Choice Imports customer account.</p>
+                <a href="#accountDetails" class="card-link">VIEW MY DETAILS <span>→</span></a>
+            </article>
+
+        </section>
+
+        <section class="account-details" id="accountDetails">
+
+            <div class="details-heading">
+                <div class="details-heading-icon">👤</div>
+                <div>
+                    <h2>Account Information</h2>
+                    <p>Your registered customer details</p>
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Full Name</span>
+                <span class="detail-value" id="customerName">Loading...</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Email Address</span>
+                <span class="detail-value" id="customerEmail">Loading...</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Account Status</span>
+                <span class="detail-value" id="accountStatus">Loading...</span>
+            </div>
+
+        </section>
+
+        <p id="pageMessage" role="status" aria-live="polite"></p>
+
+    </main>
+
+    <footer>
+        © 2026 First Choice Imports. All rights reserved.
+    </footer>
+
+    <script type="module">
+        import { supabase } from '../js/supabase.js';
+
+        const welcomeName = document.getElementById('welcomeName');
+        const customerName = document.getElementById('customerName');
+        const customerEmail = document.getElementById('customerEmail');
+        const accountStatus = document.getElementById('accountStatus');
+        const pageMessage = document.getElementById('pageMessage');
+        const logoutButton = document.getElementById('logoutButton');
+
+        async function loadCustomerAccount() {
+            try {
+                const { data, error } = await supabase.auth.getUser();
+
+                if (error || !data.user) {
+                    window.location.replace('login.html');
+                    return;
+                }
+
+                const user = data.user;
+                const fullName = user.user_metadata?.full_name || 'Customer';
+
+                welcomeName.textContent = `Welcome, ${fullName}!`;
+                customerName.textContent = fullName;
+                customerEmail.textContent = user.email || 'Not available';
+
+                accountStatus.textContent = user.email_confirmed_at
+                    ? '✓ Verified'
+                    : 'Email verification pending';
+
+            } catch (error) {
+                pageMessage.textContent = 'Unable to load your account. Please log in again.';
+            }
+        }
+
+        logoutButton.addEventListener('click', async () => {
+            logoutButton.disabled = true;
+            logoutButton.textContent = 'LOGGING OUT...';
+
+            try {
+                const { error } = await supabase.auth.signOut();
+
+                if (error) throw error;
+
+                window.location.replace('login.html');
+
+            } catch (error) {
+                pageMessage.textContent = error.message || 'Unable to log out. Please try again.';
+                logoutButton.disabled = false;
+                logoutButton.textContent = '↗ LOG OUT';
+            }
+        });
+
+        loadCustomerAccount();
+    </script>
+
+</body>
+</html>

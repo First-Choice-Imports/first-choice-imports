@@ -1529,3 +1529,166 @@ input[type="file"]::file-selector-button:active {
 }
 
 
+
+/* ==========================================
+   FIRST CHOICE IMPORTS
+   PREMIUM WEBSITE BUTTON UPGRADE
+========================================== */
+
+/* MAIN NAVIGATION BUTTON */
+
+.nav-button {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(125, 190, 255, 0.4);
+    border-radius: 9px;
+    background: linear-gradient(110deg, #269ee9, #8054e8);
+    box-shadow: 0 5px 18px rgba(84, 120, 255, 0.18);
+    transition: all 0.35s ease;
+}
+
+.nav-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 15px rgba(84, 200, 255, 0.55),
+        0 0 30px rgba(150, 101, 255, 0.35);
+}
+
+/* PRIMARY BUTTONS */
+
+.primary-button {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(125, 190, 255, 0.4);
+    border-radius: 9px;
+    background: linear-gradient(110deg, #269ee9, #8054e8);
+    box-shadow: 0 5px 20px rgba(84, 120, 255, 0.2);
+    transition: all 0.35s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 0 16px rgba(84, 200, 255, 0.65),
+        0 0 32px rgba(150, 101, 255, 0.4);
+}
+
+/* LIGHT SHINE EFFECT */
+
+.primary-button::before,
+.nav-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.22),
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+}
+
+.primary-button:hover::before,
+.nav-button:hover::before {
+    left: 150%;
+}
+
+/* SECONDARY BUTTONS */
+
+.secondary-button {
+    position: relative;
+    border: 1px solid rgba(84, 200, 255, 0.35);
+    border-radius: 9px;
+    background: rgba(84, 200, 255, 0.035);
+    color: #dceeff;
+    transition: all 0.35s ease;
+}
+
+.secondary-button:hover {
+    transform: translateY(-3px);
+    border-color: #54c8ff;
+    background: rgba(84, 200, 255, 0.1);
+    color: #ffffff;
+    box-shadow:
+        0 0 13px rgba(84, 200, 255, 0.25),
+        inset 0 0 12px rgba(84, 200, 255, 0.04);
+}
+
+/* PRODUCT ENQUIRY LINKS */
+
+.product-info .enquire-link {
+    transition: all 0.3s ease;
+}
+
+.product-info .enquire-link:hover {
+    color: #b18cff;
+    text-shadow: 0 0 12px rgba(150, 101, 255, 0.55);
+}
+
+/* CONTACT BUTTON */
+
+.contact-section .primary-button {
+    min-height: 50px;
+    padding: 15px 28px;
+    border-radius: 10px;
+}
+
+/* BUTTON PRESS EFFECT */
+
+.primary-button:active,
+.nav-button:active,
+.secondary-button:active,
+#liveProductGrid .product-enquire:active {
+    transform: scale(0.97);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.primary-button:focus-visible,
+.nav-button:focus-visible,
+.secondary-button:focus-visible,
+.product-info a:focus-visible,
+#liveProductGrid .product-enquire:focus-visible {
+    outline: 2px solid #80d9ff;
+    outline-offset: 4px;
+}
+
+/* MOBILE BUTTON IMPROVEMENTS */
+
+@media (max-width: 600px) {
+    .primary-button,
+    .secondary-button,
+    .nav-button {
+        border-radius: 10px;
+    }
+
+    .hero-buttons {
+        gap: 12px;
+    }
+
+    .hero-buttons a {
+        min-height: 48px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .primary-button,
+    .nav-button,
+    .secondary-button,
+    .product-info .enquire-link {
+        transition: none;
+    }
+
+    .primary-button::before,
+    .nav-button::before {
+        display: none;
+    }
+}

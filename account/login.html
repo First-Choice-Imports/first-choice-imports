@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | First Choice Imports</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(84,200,255,.13), transparent 35%),
+                radial-gradient(circle at 85% 85%, rgba(150,101,255,.16), transparent 35%),
+                #080910;
+            color: #f5f6ff;
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .login-container {
+            position: relative;
+            width: 100%;
+            max-width: 455px;
+            padding: 45px 42px;
+            background: linear-gradient(145deg, rgba(20,24,40,.98), rgba(11,14,25,.98));
+            border: 1px solid rgba(84,200,255,.3);
+            border-radius: 22px;
+            box-shadow:
+                0 0 25px rgba(84,200,255,.09),
+                0 0 65px rgba(128,84,232,.10),
+                0 25px 80px rgba(0,0,0,.5);
+            animation: cardGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes cardGlow {
+            from {
+                box-shadow: 0 0 20px rgba(84,200,255,.08),
+                            0 0 45px rgba(128,84,232,.08),
+                            0 25px 80px rgba(0,0,0,.5);
+            }
+            to {
+                box-shadow: 0 0 32px rgba(84,200,255,.17),
+                            0 0 65px rgba(128,84,232,.15),
+                            0 25px 80px rgba(0,0,0,.5);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .logo h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            letter-spacing: 1.5px;
+        }
+
+        .logo h2 span {
+            color: #54c8ff;
+            text-shadow: 0 0 15px rgba(84,200,255,.55);
+        }
+
+        .logo p {
+            margin-top: 9px;
+            color: #929bb0;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .heading h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 31px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #9ca5b9;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #dce4f5;
+            letter-spacing: .3px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 10px;
+            outline: none;
+            background: rgba(7,10,20,.85);
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            transition: .3s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #697286;
+        }
+
+        .form-group input:focus {
+            border-color: #54c8ff;
+            box-shadow: 0 0 0 3px rgba(84,200,255,.08),
+                        0 0 20px rgba(84,200,255,.13);
+            background: #0d1220;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 53px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            color: #54c8ff;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .toggle-password:hover {
+            color: #ffffff;
+            filter: drop-shadow(0 0 6px #54c8ff);
+        }
+
+        .toggle-password svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .login-button {
+            position: relative;
+            width: 100%;
+            padding: 17px;
+            margin-top: 12px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 10px;
+            background: linear-gradient(110deg, #269ee9, #6658e8, #9554e8);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: .3s ease;
+            box-shadow: 0 5px 22px rgba(84,150,255,.2);
+        }
+
+        .login-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(84,200,255,.35),
+                        0 0 25px rgba(128,84,232,.25);
+            filter: brightness(1.12);
+        }
+
+        .login-button:active {
+            transform: scale(.98);
+        }
+
+        .login-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            display: none;
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .message.success {
+            display: block;
+            color: #8ce8bd;
+            background: rgba(45,190,125,.1);
+            border: 1px solid rgba(45,190,125,.3);
+        }
+
+        .message.error {
+            display: block;
+            color: #ff9999;
+            background: rgba(255,70,70,.1);
+            border: 1px solid rgba(255,70,70,.3);
+        }
+
+        .signup-link {
+            margin-top: 28px;
+            text-align: center;
+            color: #929bb0;
+            font-size: 12px;
+        }
+
+        .signup-link a {
+            color: #54c8ff;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .signup-link a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px #54c8ff;
+        }
+
+        .back-link {
+            display: block;
+            width: fit-content;
+            margin: 28px auto 0;
+            padding: 10px 17px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 30px;
+            color: #9ca5b9;
+            font-size: 11px;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .back-link:hover {
+            color: #54c8ff;
+            border-color: rgba(84,200,255,.4);
+            box-shadow: 0 0 15px rgba(84,200,255,.1);
+        }
+
+        @media(max-width: 500px) {
+            .login-container {
+                padding: 35px 23px;
+            }
+
+            .heading h1 {
+                font-size: 27px;
+            }
+
+            .logo h2 {
+                font-size: 21px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <div class="logo">
+            <h2>FIRST CHOICE <span>IMPORTS</span></h2>
+            <p>A SUBSIDIARY OF CATALINX DERIAVATIVE</p>
+        </div>
+
+        <div class="heading">
+            <h1>Welcome Back</h1>
+            <p>Log in to your First Choice Imports account.</p>
+        </div>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                        aria-label="Show password"
+                        title="Show password"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-button" id="loginButton">
+                LOG IN TO YOUR ACCOUNT
+            </button>
+
+            <div id="message" class="message" role="status" aria-live="polite"></div>
+
+        </form>
+
+        <div class="signup-link">
+            Don't have an account?
+            <a href="signup.html">Create Account</a>
+        </div>
+
+        <a class="back-link" href="../index.html">
+            ← Back to First Choice Imports
+        </a>
+
+    </main>
+
+    <script type="module">
+        import { supabase } from '../js/supabase.js';
+
+        const loginForm = document.getElementById('loginForm');
+        const loginButton = document.getElementById('loginButton');
+        const message = document.getElementById('message');
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = `message ${type}`;
+        }
+
+        togglePassword.addEventListener('click', () => {
+            const isHidden = passwordInput.type === 'password';
+
+            passwordInput.type = isHidden ? 'text' : 'password';
+
+            togglePassword.setAttribute(
+                'aria-label',
+                isHidden ? 'Hide password' : 'Show password'
+            );
+
+            togglePassword.title = isHidden ? 'Hide password' : 'Show password';
+
+            togglePassword.innerHTML = isHidden
+                ? `<svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 3l18 18"/>
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                    <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a14.8 14.8 0 0 1-3.2 4.1"/>
+                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10.5 10.5 0 0 0 3.2-.5"/>
+                   </svg>`
+                : `<svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                   </svg>`;
+        });
+
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const password = passwordInput.value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = 'LOGGING IN...';
+            message.className = 'message';
+
+            try {
+                const { error } = await supabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+                if (error) throw error;
+
+                showMessage('Login successful! Taking you to your account...', 'success');
+
+                window.setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1200);
+
+            } catch (error) {
+                showMessage(
+                    error.message || 'Unable to log in. Please try again.',
+                    'error'
+                );
+
+                loginButton.disabled = false;
+                loginButton.textContent = 'LOG IN TO YOUR ACCOUNT';
+            }
+        });
+    </script>
+
+</body>
+</html>
