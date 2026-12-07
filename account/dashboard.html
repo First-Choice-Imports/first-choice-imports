@@ -54,6 +54,35 @@
             text-shadow: 0 0 15px rgba(84,200,255,.5);
         }
 
+        .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.website-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border: 1px solid rgba(128,84,232,.5);
+    border-radius: 9px;
+    background: rgba(128,84,232,.12);
+    color: #b9a1ff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: .3s ease;
+}
+
+.website-button:hover {
+    background: linear-gradient(110deg, #269ee9, #8054e8);
+    color: white;
+    box-shadow: 0 0 20px rgba(128,84,232,.3);
+    transform: translateY(-2px);
+}
+
         .logout-button {
             padding: 12px 23px;
             border: 1px solid rgba(84,200,255,.4);
@@ -335,6 +364,15 @@
             .detail-value {
                 text-align: left;
             }
+
+            .header-actions {
+    gap: 7px;
+}
+
+.website-button {
+    padding: 10px 9px;
+    font-size: 9px;
+}
         }
 
         @media(prefers-reduced-motion: reduce) {
@@ -349,9 +387,18 @@
 <body>
 
     <header>
-        <div class="logo">FIRST CHOICE <span>IMPORTS</span></div>
-        <button class="logout-button" id="logoutButton">↗ LOG OUT</button>
-    </header>
+    <div class="logo">FIRST CHOICE <span>IMPORTS</span></div>
+
+    <div class="header-actions">
+        <a href="../index.html" class="website-button">
+            ↗ MAIN WEBSITE
+        </a>
+
+        <button class="logout-button" id="logoutButton">
+            LOG OUT
+        </button>
+    </div>
+</header>
 
     <main>
 
