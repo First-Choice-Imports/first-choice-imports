@@ -1147,3 +1147,54 @@ footer p {
         padding: 70px 5% !important;
     }
 }
+
+
+/* PREMIUM PRODUCT IMAGE UPLOAD BUTTON */
+
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(66, 186, 255, 0.35);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #111827, #171329);
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+input[type="file"]::file-selector-button {
+    padding: 13px 24px;
+    margin-right: 18px;
+    border: 1px solid rgba(66, 186, 255, 0.7);
+    border-radius: 9px;
+    background: linear-gradient(110deg, #168bd5, #7545d8);
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(38, 158, 233, 0.25);
+    transition: all 0.3s ease;
+}
+
+input[type="file"]:hover {
+    border-color: #42baff;
+    box-shadow: 0 0 18px rgba(66, 186, 255, 0.25);
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: linear-gradient(110deg, #27b5ff, #9562ff);
+    box-shadow:
+        0 0 12px rgba(66, 186, 255, 0.8),
+        0 0 28px rgba(128, 84, 232, 0.5);
+    transform: translateY(-2px);
+}
+
+input[type="file"]:focus-visible {
+    outline: 2px solid #42baff;
+    outline-offset: 4px;
+}
+
+input[type="file"]::file-selector-button:active {
+    transform: scale(0.96);
+    box-shadow: 0 0 25px rgba(66, 186, 255, 0.9);
+}
