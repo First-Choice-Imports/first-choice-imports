@@ -41,21 +41,49 @@
             margin-top: 6px;
         }
 
-        .header-actions {
-            display: flex;
-            gap: 10px;
-        }
+      .header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
 
-        .header-actions a,
-        .header-actions button {
-            padding: 11px 16px;
-            border-radius: 7px;
-            border: 1px solid #54c8ff;
-            background: transparent;
-            color: #54c8ff;
-            text-decoration: none;
-            cursor: pointer;
-        }
+.header-actions a,
+.header-actions button {
+    position: relative;
+    padding: 11px 18px;
+    border-radius: 8px;
+    border: 1px solid #54c8ff;
+    background: rgba(84, 200, 255, .04);
+    color: #54c8ff;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all .3s ease;
+}
+
+.header-actions a:hover,
+.header-actions button:hover {
+    color: #fff;
+    background: linear-gradient(110deg, #168bd5, #8054e8);
+    border-color: #8cceff;
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 12px rgba(84, 200, 255, .65),
+        0 0 28px rgba(128, 84, 232, .35);
+}
+
+.header-actions a:active,
+.header-actions button:active {
+    transform: scale(.95);
+    box-shadow: 0 0 22px rgba(84, 200, 255, .8);
+}
+
+.header-actions a:focus-visible,
+.header-actions button:focus-visible {
+    outline: 2px solid #54c8ff;
+    outline-offset: 4px;
+}
 
         main {
             max-width: 1200px;
@@ -220,25 +248,50 @@
             margin-top: 4px;
         }
 
-        .product-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
+       .product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
 
-        .product-actions button {
-            padding: 7px 10px;
-            border-radius: 5px;
-            cursor: pointer;
-            border: 1px solid #54c8ff;
-            background: transparent;
-            color: #54c8ff;
-        }
+.product-actions button {
+    min-width: 78px;
+    padding: 9px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    border: 1px solid #54c8ff;
+    background: rgba(84, 200, 255, .06);
+    color: #54c8ff;
+    transition: all .3s ease;
+}
 
-        .product-actions .delete {
-            color: #ff8585;
-            border-color: #ff8585;
-        }
+.product-actions button:hover {
+    color: #fff;
+    background: linear-gradient(110deg, #168bd5, #8054e8);
+    border-color: #8cceff;
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px rgba(84, 200, 255, .55);
+}
+
+.product-actions button:active {
+    transform: scale(.94);
+}
+
+.product-actions .delete {
+    color: #ff8585;
+    border-color: #ff8585;
+    background: rgba(255, 80, 100, .05);
+}
+
+.product-actions .delete:hover {
+    color: #fff;
+    background: linear-gradient(110deg, #d93655, #9c285f);
+    border-color: #ff8c9d;
+    box-shadow: 0 0 16px rgba(255, 80, 100, .55);
+}
 
         .empty-state {
             color: #999eaf;
@@ -360,10 +413,10 @@
         <p>PRODUCT MANAGEMENT CENTRE</p>
     </div>
 
-    <div class="header-actions">
-        <a href="dashboard.html">Dashboard</a>
-        <button id="logoutButton">Sign Out</button>
-    </div>
+  <div class="header-actions">
+    <a href="../index.html">Main Website</a>
+    <button id="logoutButton">Log Out</button>
+</div>
 </header>
 
 <main>
