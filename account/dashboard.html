@@ -248,6 +248,26 @@
             box-shadow: 0 12px 40px rgba(0,0,0,.2);
         }
 
+        .order-card {
+    padding: 22px;
+    margin-top: 16px;
+    border: 1px solid rgba(84,200,255,.17);
+    border-radius: 13px;
+    background: rgba(8,12,24,.65);
+    transition: .3s ease;
+}
+
+.order-card:hover {
+    border-color: rgba(84,200,255,.5);
+    box-shadow: 0 0 20px rgba(84,200,255,.08);
+}
+
+.order-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
         .details-heading {
             display: flex;
             align-items: center;
@@ -418,11 +438,11 @@
             </article>
 
             <article class="dashboard-card">
-                <div class="card-icon">📦</div>
-                <h2>My Orders</h2>
-                <p>Your order history and purchase details will appear here.</p>
-                <span class="card-link coming-soon">ORDERS COMING SOON</span>
-            </article>
+    <div class="card-icon">📦</div>
+    <h2>My Orders</h2>
+    <p>View your purchases, track order progress and check your order details.</p>
+    <a href="#myOrders" class="card-link">VIEW MY ORDERS <span>→</span></a>
+</article>
 
             <article class="dashboard-card">
                 <div class="card-icon">❤️</div>
@@ -439,6 +459,24 @@
             </article>
 
         </section>
+
+        <section class="account-details" id="myOrders">
+
+    <div class="details-heading">
+        <div class="details-heading-icon">📦</div>
+        <div>
+            <h2>My Orders</h2>
+            <p>Your purchase history and order updates</p>
+        </div>
+    </div>
+
+    <div id="ordersContainer">
+        <p style="color:#999eaf; font-size:13px;">
+            Loading your orders...
+        </p>
+    </div>
+
+</section>
 
         <section class="account-details" id="accountDetails">
 
@@ -485,6 +523,99 @@
         const pageMessage = document.getElementById('pageMessage');
         const logoutButton = document.getElementById('logoutButton');
 
+        const ordersContainer = document.getElementById('ordersContainer');
+
+async function loadCustomerOrders(user) {
+    ordersContainer.innerHTML = `
+        <p style="color:#999eaf; font-size:13px;">
+            Loading your orders...
+        </p>
+    `;
+
+    try {
+        const { data: orders, error } = await supabase
+            .from('orders')
+            .select('id, customer_name, order_items, total_amount, status, created_at')
+            .eq('email', user.email)
+            .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        if (!orders || orders.length === 0) {
+            ordersContainer.innerHTML = `
+                <div style="text-align:center; padding:30px 15px;">
+                    <div style="font-size:35px; margin-bottom:12px;">🛍️</div>
+                    <h3 style="color:#f5f6ff; margin-bottom:10px;">
+                        No orders yet
+                    </h3>
+                    <p style="color:#999eaf; font-size:13px; line-height:1.8;">
+                        Your purchases will appear here when you place an order.
+                    </p>
+                    <a href="../index.html#products" class="card-link">
+                        START SHOPPING →
+                    </a>
+                </div>
+            `;
+            return;
+        }
+
+        ordersContainer.innerHTML = '';
+
+        orders.forEach(order => {
+            const orderCard = document.createElement('div');
+            orderCard.style.cssText = `
+                padding:22px;
+                margin-top:16px;
+                border:1px solid rgba(84,200,255,.17);
+                border-radius:13px;
+                background:rgba(8,12,24,.65);
+            `;
+
+            const orderDate = order.created_at
+                ? new Date(order.created_at).toLocaleDateString()
+                : 'Date unavailable';
+
+            const items = Array.isArray(order.order_items)
+                ? order.order_items
+                : [];
+
+            const productNames = items.map(item => {
+                if (typeof item === 'string') return item;
+                return item.name || item.product_name || 'Product';
+            });
+
+            const status = (order.status || 'pending').replaceAll('_', ' ');
+
+            const heading = document.createElement('h3');
+            heading.style.cssText = 'font-size:15px; margin-bottom:10px;';
+            heading.textContent = `Order #${order.id.slice(0, 8).toUpperCase()}`;
+
+            const date = document.createElement('p');
+            date.style.cssText = 'color:#999eaf; font-size:12px; margin-bottom:12px;';
+            date.textContent = `Date: ${orderDate}`;
+
+            const products = document.createElement('p');
+            products.style.cssText = 'color:#dce7f5; font-size:13px; line-height:1.8; margin-bottom:12px;';
+            products.textContent = `Products: ${productNames.length ? productNames.join(', ') : 'Order details unavailable'}`;
+
+            const total = document.createElement('p');
+            total.style.cssText = 'color:#80d9ff; font-size:14px; font-weight:700; margin-bottom:10px;';
+            total.textContent = `Total: ₦${Number(order.total_amount || 0).toLocaleString('en-NG', { minimumFractionDigits: 2 })}`;
+
+            const orderStatus = document.createElement('p');
+            orderStatus.style.cssText = 'color:#b9a1ff; font-size:12px; font-weight:700; text-transform:capitalize;';
+            orderStatus.textContent = `Status: ${status}`;
+
+            orderCard.append(heading, date, products, total, orderStatus);
+            ordersContainer.appendChild(orderCard);
+        });
+
+    } catch (error) {
+        console.error('Order loading error:', error);
+        ordersContainer.textContent = 'Unable to load your orders. Please refresh the page.';
+    }
+}
+
         async function loadCustomerAccount() {
             try {
                 const { data, error } = await supabase.auth.getUser();
@@ -504,6 +635,9 @@
                 accountStatus.textContent = user.email_confirmed_at
                     ? '✓ Verified'
                     : 'Email verification pending';
+
+
+                    await loadCustomerOrders(user);
 
             } catch (error) {
                 pageMessage.textContent = 'Unable to load your account. Please log in again.';
