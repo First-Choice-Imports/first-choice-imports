@@ -577,15 +577,128 @@ nav a:hover {
     background: #0c0e17;
 }
 
-.contact-section .primary-button {
-    margin-top: 30px;
+.contact-section h2 {
+    margin-bottom: 15px;
 }
 
-.contact-section small {
-    display: block;
+.contact-section > p:not(.eyebrow) {
+    max-width: 580px;
+    margin: 20px auto 0;
+    line-height: 1.9;
     color: var(--muted);
-    font-size: 10px;
-    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* CONTACT EMAIL CARDS */
+
+.contact-email-list {
+    width: min(100%, 440px);
+    margin: 45px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-email-card {
+    width: 100%;
+    min-height: 90px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    text-decoration: none;
+    color: var(--white);
+    background: linear-gradient(145deg, #171d30, #10121e);
+    border: 1px solid rgba(84, 200, 255, 0.25);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.35s ease;
+}
+
+.contact-email-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+    box-shadow:
+        0 12px 30px rgba(84, 200, 255, 0.12),
+        0 0 20px rgba(150, 101, 255, 0.08);
+}
+
+.email-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    color: var(--blue);
+    background: rgba(84, 200, 255, 0.12);
+    font-size: 22px;
+}
+
+.email-details {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.email-details small {
+    display: block;
+    margin: 0;
+    color: var(--blue);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.email-details strong {
+    display: block;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.email-arrow {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--blue);
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.contact-email-card:hover .email-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* OR DIVIDER */
+
+.email-divider {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 0 35px;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.email-divider span {
+    height: 1px;
+    flex: 1;
+    background: rgba(84, 200, 255, 0.3);
+}
+
+.email-divider strong {
+    color: var(--blue);
 }
 
 /* FOOTER */
@@ -1354,13 +1467,6 @@ input[type="file"]::file-selector-button:active {
     border-radius: 10px;
 }
 
-.primary-button:active,
-.nav-button:active,
-.secondary-button:active,
-#liveProductGrid .product-enquire:active {
-    transform: scale(0.97);
-}
-
 /* KEYBOARD ACCESSIBILITY */
 
 .primary-button:focus-visible,
@@ -1559,8 +1665,8 @@ input[type="file"]::file-selector-button:active {
     }
 }
 
-
 /* FIXED WISHLIST NAVIGATION BUTTON */
+
 .navbar .wishlist-nav {
     display: inline-flex !important;
     flex-direction: row !important;
@@ -1607,7 +1713,6 @@ input[type="file"]::file-selector-button:active {
     transform: scale(1.15);
 }
 
-
 /* VIEW PRODUCT DETAILS - MOBILE FIX */
 
 #liveProductGrid .product-details-link {
@@ -1647,5 +1752,40 @@ input[type="file"]::file-selector-button:active {
         margin-top: 12px;
         opacity: 1 !important;
         visibility: visible !important;
+    }
+}
+
+/* CONTACT EMAIL CARDS - MOBILE FIX */
+
+@media (max-width: 520px) {
+    .contact-email-list {
+        width: 100%;
+        margin-top: 35px;
+        gap: 20px;
+    }
+
+    .contact-email-card {
+        min-height: 85px;
+        padding: 17px 13px;
+        gap: 12px;
+    }
+
+    .email-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 19px;
+    }
+
+    .email-details {
+        gap: 7px;
+    }
+
+    .email-details strong {
+        font-size: 11px;
+    }
+
+    .email-divider {
+        gap: 15px;
+        padding: 0 25px;
     }
 }
