@@ -304,6 +304,169 @@
             font-size: 11px;
         }
 
+
+/* CUSTOMER ENQUIRY MANAGEMENT */
+
+.enquiries-panel {
+    margin-top: 25px;
+    padding: 25px;
+    background: linear-gradient(145deg, rgba(23,28,45,.96), rgba(12,15,26,.98));
+    border: 1px solid rgba(84,200,255,.15);
+    border-radius: 17px;
+}
+
+.enquiries-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.enquiries-heading h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+}
+
+.enquiries-heading p {
+    color: #999eaf;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.enquiry-list {
+    display: grid;
+    gap: 15px;
+}
+
+.enquiry-card {
+    padding: 20px;
+    background: rgba(8,9,16,.85);
+    border: 1px solid rgba(84,200,255,.15);
+    border-radius: 12px;
+}
+
+.enquiry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.enquiry-top h4 {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.enquiry-date {
+    color: #8992a8;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.enquiry-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.enquiry-detail {
+    min-width: 0;
+    color: #aeb5c8;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.enquiry-detail strong {
+    display: block;
+    color: #54c8ff;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+}
+
+.enquiry-message {
+    padding: 14px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.035);
+    color: #c6cad9;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.enquiry-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.enquiry-status-row label {
+    color: #999eaf;
+    font-size: 12px;
+}
+
+.enquiry-status {
+    max-width: 180px;
+    padding: 10px;
+    border: 1px solid #3b4964;
+    border-radius: 7px;
+    background: #10121e;
+    color: #54c8ff;
+    font-size: 12px;
+}
+
+.enquiry-status:focus {
+    outline: none;
+    border-color: #54c8ff;
+    box-shadow: 0 0 12px rgba(84,200,255,.15);
+}
+
+.enquiry-empty {
+    padding: 30px 15px;
+    text-align: center;
+    color: #999eaf;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.enquiry-feedback {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #8ce8bd;
+}
+
+@media(max-width: 520px) {
+    .enquiries-panel {
+        padding: 18px;
+    }
+
+    .enquiry-details {
+        grid-template-columns: 1fr;
+    }
+
+    .enquiry-top {
+        flex-direction: column;
+    }
+
+    .enquiry-status-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .enquiry-status {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+
         @media(max-width: 750px) {
             .stats {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -455,6 +618,32 @@
             </div>
         </section>
 
+
+        <section class="section">
+
+            <div class="section-heading">
+                <span>CUSTOMER SERVICE</span>
+                <h2>Customer Enquiries</h2>
+            </div>
+
+            <div class="enquiries-panel">
+
+                <div class="enquiries-heading">
+                    <div>
+                        <h3>Enquiry Inbox</h3>
+                        <p>View customer messages and manage their enquiry status.</p>
+                    </div>
+                </div>
+
+                <div id="enquiryList" class="enquiry-list">
+                    <p class="enquiry-empty">Loading customer enquiries...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
     </main>
 
     <footer>
@@ -462,87 +651,259 @@
     </footer>
 
     <script type="module">
-        import { supabase } from '../js/supabase.js';
 
-        const status = document.getElementById('status');
-        const logoutButton = document.getElementById('logoutButton');
+import { supabase } from '../js/supabase.js';
 
-        async function loadDashboard() {
-            try {
-                const { data: userData, error: userError } =
-                    await supabase.auth.getUser();
+const status = document.getElementById('status');
+const logoutButton = document.getElementById('logoutButton');
+const enquiryList = document.getElementById('enquiryList');
 
-                if (userError || !userData.user) {
-                    window.location.replace('index.html');
-                    return;
-                }
+async function loadEnquiries() {
+    enquiryList.innerHTML =
+        '<p class="enquiry-empty">Loading customer enquiries...</p>';
 
-                const { data: admin, error: adminError } = await supabase
-                    .from('admin_users')
-                    .select('user_id')
-                    .eq('user_id', userData.user.id)
-                    .maybeSingle();
+    const { data: enquiries, error } = await supabase
+        .from('enquiries')
+        .select('id, customer_name, email, phone, message, product_id, status, created_at')
+        .order('created_at', { ascending: false });
 
-                if (adminError || !admin) {
-                    await supabase.auth.signOut();
-                    window.location.replace('index.html');
-                    return;
-                }
+    if (error) {
+        enquiryList.innerHTML = '';
+        const errorText = document.createElement('p');
+        errorText.className = 'enquiry-empty';
+        errorText.textContent =
+            'Unable to load enquiries: ' + error.message;
+        enquiryList.appendChild(errorText);
+        return;
+    }
 
-                const [products, enquiries, orders] = await Promise.all([
-                    supabase.from('products')
-                        .select('id', { count: 'exact', head: true }),
+    if (!enquiries || enquiries.length === 0) {
+        enquiryList.innerHTML =
+            '<p class="enquiry-empty">There are no customer enquiries yet.</p>';
+        return;
+    }
 
-                    supabase.from('enquiries')
-                        .select('id', { count: 'exact', head: true }),
+    const productIds = [
+        ...new Set(
+            enquiries
+                .map(enquiry => enquiry.product_id)
+                .filter(Boolean)
+        )
+    ];
 
-                    supabase.from('orders')
-                        .select('id', { count: 'exact', head: true })
-                ]);
+    let productNames = {};
 
-                if (products.error) throw products.error;
-                if (enquiries.error) throw enquiries.error;
-                if (orders.error) throw orders.error;
+    if (productIds.length > 0) {
+        const { data: products, error: productError } = await supabase
+            .from('products')
+            .select('id, name')
+            .in('id', productIds);
 
-                document.getElementById('productCount').textContent =
-                    products.count ?? 0;
+        if (!productError && products) {
+            products.forEach(product => {
+                productNames[product.id] = product.name;
+            });
+        }
+    }
 
-                document.getElementById('enquiryCount').textContent =
-                    enquiries.count ?? 0;
+    enquiryList.innerHTML = '';
 
-                document.getElementById('orderCount').textContent =
-                    orders.count ?? 0;
+    enquiries.forEach(enquiry => {
+        const card = document.createElement('article');
+        card.className = 'enquiry-card';
 
-                status.textContent =
-                    '✓ Your administrator account is verified.';
+        const top = document.createElement('div');
+        top.className = 'enquiry-top';
 
-            } catch (error) {
-                status.textContent =
-                    'Unable to load dashboard: ' + error.message;
-            }
+        const customer = document.createElement('div');
+
+        const name = document.createElement('h4');
+        name.textContent = enquiry.customer_name || 'Unnamed Customer';
+
+        const date = document.createElement('p');
+        date.className = 'enquiry-date';
+
+        date.textContent = enquiry.created_at
+            ? new Date(enquiry.created_at).toLocaleString('en-NG')
+            : 'Date unavailable';
+
+        customer.append(name, date);
+        top.appendChild(customer);
+
+        const details = document.createElement('div');
+        details.className = 'enquiry-details';
+
+        function addDetail(label, value) {
+            const detail = document.createElement('div');
+            detail.className = 'enquiry-detail';
+
+            const heading = document.createElement('strong');
+            heading.textContent = label;
+
+            const content = document.createElement('span');
+            content.textContent = value || 'Not provided';
+
+            detail.append(heading, content);
+            details.appendChild(detail);
         }
 
-        logoutButton.addEventListener('click', async () => {
-            logoutButton.disabled = true;
-            logoutButton.textContent = 'SIGNING OUT...';
+        addDetail('EMAIL ADDRESS', enquiry.email);
+        addDetail('PHONE NUMBER', enquiry.phone);
+        addDetail(
+            'PRODUCT',
+            productNames[enquiry.product_id] || 'Product unavailable'
+        );
 
-            try {
-                const { error } = await supabase.auth.signOut();
+        const messageBox = document.createElement('div');
+        messageBox.className = 'enquiry-message';
+        messageBox.textContent =
+            enquiry.message || 'No message provided.';
 
-                if (error) throw error;
+        const statusRow = document.createElement('div');
+        statusRow.className = 'enquiry-status-row';
 
-                window.location.replace('index.html');
+        const statusLabel = document.createElement('label');
+        statusLabel.textContent = 'Enquiry Status';
 
-            } catch (error) {
-                status.textContent = error.message ||
-                    'Unable to sign out. Please try again.';
+        const statusSelect = document.createElement('select');
+        statusSelect.className = 'enquiry-status';
 
-                logoutButton.disabled = false;
-                logoutButton.textContent = 'LOG OUT';
-            }
+        const options = [
+            { value: 'new', label: 'New' },
+            { value: 'in_progress', label: 'In Progress' },
+            { value: 'resolved', label: 'Resolved' }
+        ];
+
+        const currentStatus = enquiry.status || 'new';
+
+        options.forEach(option => {
+            const optionElement = document.createElement('option');
+            optionElement.value = option.value;
+            optionElement.textContent = option.label;
+            statusSelect.appendChild(optionElement);
         });
 
-        loadDashboard();
+        statusSelect.value = currentStatus;
+
+        const feedback = document.createElement('p');
+        feedback.className = 'enquiry-feedback';
+        feedback.setAttribute('role', 'status');
+
+        statusSelect.addEventListener('change', async () => {
+            const previousStatus = statusSelect.dataset.previous || currentStatus;
+            const newStatus = statusSelect.value;
+
+            statusSelect.disabled = true;
+            feedback.textContent = 'Updating status...';
+
+            const { error: updateError } = await supabase
+                .from('enquiries')
+                .update({ status: newStatus })
+                .eq('id', enquiry.id);
+
+            if (updateError) {
+                statusSelect.value = previousStatus;
+                feedback.style.color = '#ff8585';
+                feedback.textContent =
+                    'Could not update status: ' + updateError.message;
+            } else {
+                statusSelect.dataset.previous = newStatus;
+                feedback.style.color = '#8ce8bd';
+                feedback.textContent = 'Status updated successfully.';
+            }
+
+            statusSelect.disabled = false;
+        });
+
+        statusSelect.dataset.previous = currentStatus;
+
+        statusLabel.appendChild(statusSelect);
+        statusRow.append(statusLabel);
+
+        card.append(top, details, messageBox, statusRow, feedback);
+        enquiryList.appendChild(card);
+    });
+}
+
+async function loadDashboard() {
+    try {
+        const { data: userData, error: userError } =
+            await supabase.auth.getUser();
+
+        if (userError || !userData.user) {
+            window.location.replace('index.html');
+            return;
+        }
+
+        const { data: admin, error: adminError } = await supabase
+            .from('admin_users')
+            .select('user_id')
+            .eq('user_id', userData.user.id)
+            .maybeSingle();
+
+        if (adminError || !admin) {
+            await supabase.auth.signOut();
+            window.location.replace('index.html');
+            return;
+        }
+
+        const [products, enquiries, orders] = await Promise.all([
+            supabase.from('products')
+                .select('id', { count: 'exact', head: true }),
+
+            supabase.from('enquiries')
+                .select('id', { count: 'exact', head: true }),
+
+            supabase.from('orders')
+                .select('id', { count: 'exact', head: true })
+        ]);
+
+        if (products.error) throw products.error;
+        if (enquiries.error) throw enquiries.error;
+        if (orders.error) throw orders.error;
+
+        document.getElementById('productCount').textContent =
+            products.count ?? 0;
+
+        document.getElementById('enquiryCount').textContent =
+            enquiries.count ?? 0;
+
+        document.getElementById('orderCount').textContent =
+            orders.count ?? 0;
+
+        await loadEnquiries();
+
+        status.textContent =
+            '✓ Your administrator account is verified.';
+
+    } catch (error) {
+        status.textContent =
+            'Unable to load dashboard: ' + error.message;
+    }
+}
+
+logoutButton.addEventListener('click', async () => {
+    logoutButton.disabled = true;
+    logoutButton.textContent = 'SIGNING OUT...';
+
+    try {
+        const { error } = await supabase.auth.signOut();
+
+        if (error) throw error;
+
+        window.location.replace('index.html');
+
+    } catch (error) {
+        status.textContent = error.message ||
+            'Unable to sign out. Please try again.';
+
+        logoutButton.disabled = false;
+        logoutButton.textContent = 'LOG OUT';
+    }
+});
+
+loadDashboard();
+
     </script>
 
 </body>
