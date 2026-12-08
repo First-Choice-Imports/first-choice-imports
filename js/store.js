@@ -29,7 +29,7 @@ function formatPrice(price) {
 }
 
 
-// ENQUIRY FORM STYLES
+// STYLES
 const enquiryStyles = document.createElement('style');
 
 enquiryStyles.textContent = `
@@ -152,6 +152,44 @@ enquiryStyles.textContent = `
         line-height: 1.6;
     }
 
+    /* WISHLIST BUTTON */
+    .product-wishlist {
+        display: block;
+        width: 100%;
+        margin-top: 12px;
+        padding: 13px 15px;
+        border: 1px solid rgba(84, 200, 255, 0.45);
+        border-radius: 9px;
+        background: rgba(84, 200, 255, 0.07);
+        color: #54c8ff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    .product-wishlist:hover {
+        background: linear-gradient(100deg, #54c8ff, #8875ff);
+        color: #080910;
+        border-color: transparent;
+        box-shadow: 0 0 20px rgba(84, 200, 255, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .product-wishlist:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .wishlist-feedback {
+        min-height: 18px;
+        margin-top: 8px;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
     @media (max-width: 500px) {
         .enquiry-container {
             padding: 20px;
@@ -232,6 +270,7 @@ const enquiryFeedback = document.getElementById('enquiryFeedback');
 const enquirySubmit = enquiryForm.querySelector('.enquiry-submit');
 
 let selectedProduct = null;
+let currentProducts = [];
 
 
 // CLOSE THE FORM
@@ -263,7 +302,6 @@ async function openEnquiryForm(product) {
     enquirySubmit.disabled = false;
     enquirySubmit.textContent = 'Submit Enquiry';
 
-    // Check whether the visitor is logged in
     const { data: { user }, error } = await supabase.auth.getUser();
 
     if (error) {
@@ -281,27 +319,6 @@ async function openEnquiryForm(product) {
         enquiryDialog.showModal();
     }
 }
-
-
-// HANDLE ENQUIRY BUTTON CLICKS
-productGrid.addEventListener('click', event => {
-
-    const enquiryButton = event.target.closest('.product-enquire');
-
-    if (!enquiryButton) return;
-
-    event.preventDefault();
-
-    const productId = enquiryButton.dataset.productId;
-
-    const product = currentProducts.find(item =>
-        String(item.id) === String(productId)
-    );
-
-    if (product) {
-        openEnquiryForm(product);
-    }
-});
 
 
 // SUBMIT ENQUIRY TO SUPABASE
@@ -377,8 +394,121 @@ enquiryForm.addEventListener('submit', async event => {
 });
 
 
-// STORE PRODUCTS IN MEMORY
-let currentProducts = [];
+// ADD PRODUCT TO CUSTOMER WISHLIST
+async function addToWishlist(productId, button) {
+
+    const feedback = button.parentElement.querySelector('.wishlist-feedback');
+
+    button.disabled = true;
+    button.textContent = 'SAVING...';
+
+    feedback.textContent = '';
+    feedback.style.color = '#999eaf';
+
+    try {
+
+        const { data: { user }, error: authError } =
+            await supabase.auth.getUser();
+
+        if (authError) {
+            throw authError;
+        }
+
+        if (!user) {
+
+            feedback.textContent = 'Please sign in to save products.';
+            feedback.style.color = '#ffbd69';
+
+            button.disabled = false;
+            button.textContent = '♡ ADD TO WISHLIST';
+
+            setTimeout(() => {
+                window.location.href = './account/login.html';
+            }, 1200);
+
+            return;
+        }
+
+        const { error } = await supabase
+            .from('wishlists')
+            .insert([{
+                user_id: user.id,
+                product_id: productId
+            }]);
+
+        if (error) {
+
+            if (error.code === '23505') {
+                feedback.textContent = '♡ This product is already in your wishlist.';
+                feedback.style.color = '#54c8ff';
+
+                button.textContent = '♥ SAVED TO WISHLIST';
+                button.disabled = false;
+
+                return;
+            }
+
+            throw error;
+        }
+
+        feedback.textContent = '♥ Product successfully added to your wishlist!';
+        feedback.style.color = '#72e6a5';
+
+        button.textContent = '♥ SAVED TO WISHLIST';
+
+    } catch (error) {
+
+        console.error('Wishlist error:', error.message);
+
+        feedback.textContent =
+            'Unable to save this product. Please try again.';
+
+        feedback.style.color = '#ff8585';
+
+        button.disabled = false;
+        button.textContent = '♡ ADD TO WISHLIST';
+    }
+}
+
+
+// HANDLE PRODUCT BUTTON CLICKS
+if (productGrid) {
+
+    productGrid.addEventListener('click', event => {
+
+        // ENQUIRY BUTTON
+        const enquiryButton = event.target.closest('.product-enquire');
+
+        if (enquiryButton) {
+
+            event.preventDefault();
+
+            const productId = enquiryButton.dataset.productId;
+
+            const product = currentProducts.find(item =>
+                String(item.id) === String(productId)
+            );
+
+            if (product) {
+                openEnquiryForm(product);
+            }
+
+            return;
+        }
+
+        // WISHLIST BUTTON
+        const wishlistButton = event.target.closest('.product-wishlist');
+
+        if (wishlistButton) {
+
+            event.preventDefault();
+
+            const productId = wishlistButton.dataset.productId;
+
+            addToWishlist(productId, wishlistButton);
+        }
+    });
+}
 
 
 // LOAD PRODUCTS FROM SUPABASE
@@ -457,6 +587,15 @@ async function loadProducts() {
                         data-product-id="${escapeHTML(product.id)}">
                         Make an Enquiry
                     </a>
+
+                    <button type="button"
+                        class="product-wishlist"
+                        data-product-id="${escapeHTML(product.id)}">
+                        ♡ ADD TO WISHLIST
+                    </button>
+
+                    <p class="wishlist-feedback"
+                        aria-live="polite"></p>
 
                 </div>
             </article>

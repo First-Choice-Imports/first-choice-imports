@@ -55,45 +55,44 @@
         }
 
         .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-.website-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 18px;
-    border: 1px solid rgba(128,84,232,.5);
-    border-radius: 9px;
-    background: rgba(128,84,232,.12);
-    color: #b9a1ff;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    transition: .3s ease;
-}
+        .website-button,
+        .logout-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: .3s ease;
+        }
 
-.website-button:hover {
-    background: linear-gradient(110deg, #269ee9, #8054e8);
-    color: white;
-    box-shadow: 0 0 20px rgba(128,84,232,.3);
-    transform: translateY(-2px);
-}
+        .website-button {
+            border: 1px solid rgba(128,84,232,.5);
+            background: rgba(128,84,232,.12);
+            color: #b9a1ff;
+            text-decoration: none;
+        }
+
+        .website-button:hover {
+            background: linear-gradient(110deg, #269ee9, #8054e8);
+            color: white;
+            box-shadow: 0 0 20px rgba(128,84,232,.3);
+            transform: translateY(-2px);
+        }
 
         .logout-button {
             padding: 12px 23px;
             border: 1px solid rgba(84,200,255,.4);
-            border-radius: 9px;
             background: linear-gradient(110deg, rgba(38,158,233,.15), rgba(128,84,232,.15));
             color: #65d3ff;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.2px;
             cursor: pointer;
-            transition: .3s ease;
             box-shadow: 0 0 12px rgba(84,200,255,.06);
         }
 
@@ -234,11 +233,6 @@
             transform: translateX(4px);
         }
 
-        .coming-soon {
-            color: #a89aff;
-            cursor: default;
-        }
-
         .account-details {
             margin-top: 30px;
             padding: 32px;
@@ -247,26 +241,6 @@
             background: linear-gradient(145deg, rgba(20,24,40,.96), rgba(12,15,26,.98));
             box-shadow: 0 12px 40px rgba(0,0,0,.2);
         }
-
-        .order-card {
-    padding: 22px;
-    margin-top: 16px;
-    border: 1px solid rgba(84,200,255,.17);
-    border-radius: 13px;
-    background: rgba(8,12,24,.65);
-    transition: .3s ease;
-}
-
-.order-card:hover {
-    border-color: rgba(84,200,255,.5);
-    box-shadow: 0 0 20px rgba(84,200,255,.08);
-}
-
-.order-card h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 15px;
-    margin-bottom: 10px;
-}
 
         .details-heading {
             display: flex;
@@ -327,6 +301,129 @@
             color: #8ce8bd;
         }
 
+        .order-card,
+        .wishlist-card {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            padding: 20px;
+            margin-top: 16px;
+            border: 1px solid rgba(84,200,255,.17);
+            border-radius: 13px;
+            background: rgba(8,12,24,.65);
+            transition: .3s ease;
+        }
+
+        .order-card:hover,
+        .wishlist-card:hover {
+            border-color: rgba(84,200,255,.5);
+            box-shadow: 0 0 20px rgba(84,200,255,.08);
+        }
+
+        .order-card h3,
+        .wishlist-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 15px;
+            margin-bottom: 9px;
+        }
+
+        .wishlist-image {
+            width: 100px;
+            height: 100px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 10px;
+            background: rgba(84,200,255,.07);
+            color: #999eaf;
+            font-size: 12px;
+        }
+
+        .wishlist-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .wishlist-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .wishlist-info p {
+            color: #999eaf;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 5px;
+        }
+
+        .wishlist-price {
+            color: #80d9ff !important;
+            font-size: 14px !important;
+            font-weight: 700;
+        }
+
+        .wishlist-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 13px;
+        }
+
+        .wishlist-button {
+            padding: 9px 13px;
+            border-radius: 7px;
+            border: 1px solid rgba(84,200,255,.35);
+            background: rgba(84,200,255,.08);
+            color: #80d9ff;
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .wishlist-button:hover {
+            background: linear-gradient(110deg, #269ee9, #8054e8);
+            color: white;
+            box-shadow: 0 0 15px rgba(84,200,255,.2);
+        }
+
+        .remove-wishlist {
+            border-color: rgba(255,110,130,.3);
+            background: rgba(255,80,100,.07);
+            color: #ff9aaa;
+        }
+
+        .remove-wishlist:hover {
+            background: rgba(210,55,85,.25);
+            border-color: rgba(255,110,130,.6);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .empty-state-icon {
+            font-size: 38px;
+            margin-bottom: 13px;
+        }
+
+        .empty-state h3 {
+            color: #f5f6ff;
+            margin-bottom: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .empty-state p {
+            color: #999eaf;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
         #pageMessage {
             margin-top: 20px;
             color: #ff9999;
@@ -351,9 +448,14 @@
                 font-size: 15px;
             }
 
+            .header-actions {
+                gap: 7px;
+            }
+
+            .website-button,
             .logout-button {
-                padding: 10px 15px;
-                font-size: 10px;
+                padding: 10px 9px;
+                font-size: 9px;
             }
 
             main {
@@ -385,14 +487,17 @@
                 text-align: left;
             }
 
-            .header-actions {
-    gap: 7px;
-}
+            .order-card,
+            .wishlist-card {
+                align-items: flex-start;
+                padding: 15px;
+                gap: 13px;
+            }
 
-.website-button {
-    padding: 10px 9px;
-    font-size: 9px;
-}
+            .wishlist-image {
+                width: 78px;
+                height: 78px;
+            }
         }
 
         @media(prefers-reduced-motion: reduce) {
@@ -406,7 +511,7 @@
 
 <body>
 
-    <header>
+<header>
     <div class="logo">FIRST CHOICE <span>IMPORTS</span></div>
 
     <div class="header-actions">
@@ -420,250 +525,418 @@
     </div>
 </header>
 
-    <main>
+<main>
 
-        <section class="welcome">
-            <span>MY ACCOUNT</span>
-            <h1 id="welcomeName">Welcome!</h1>
-            <p>Welcome to your personal shopping space. Manage your First Choice Imports account here.</p>
-        </section>
+    <section class="welcome">
+        <span>MY ACCOUNT</span>
+        <h1 id="welcomeName">Welcome!</h1>
+        <p>Welcome to your personal shopping space. Manage your First Choice Imports account here.</p>
+    </section>
 
-        <section class="dashboard-grid">
+    <section class="dashboard-grid">
 
-            <article class="dashboard-card">
-                <div class="card-icon">🛍️</div>
-                <h2>Continue Shopping</h2>
-                <p>Discover our electronics collection and explore available products.</p>
-                <a href="../index.html#products" class="card-link">EXPLORE PRODUCTS <span>→</span></a>
-            </article>
+        <article class="dashboard-card">
+            <div class="card-icon">🛍️</div>
+            <h2>Continue Shopping</h2>
+            <p>Discover our electronics collection and explore available products.</p>
+            <a href="../index.html#products" class="card-link">EXPLORE PRODUCTS <span>→</span></a>
+        </article>
 
-            <article class="dashboard-card">
-    <div class="card-icon">📦</div>
-    <h2>My Orders</h2>
-    <p>View your purchases, track order progress and check your order details.</p>
-    <a href="#myOrders" class="card-link">VIEW MY ORDERS <span>→</span></a>
-</article>
-
-            <article class="dashboard-card">
-                <div class="card-icon">❤️</div>
-                <h2>My Wishlist</h2>
-                <p>Keep track of products you would like to purchase in the future.</p>
-                <span class="card-link coming-soon">WISHLIST COMING SOON</span>
-            </article>
-
-            <article class="dashboard-card">
-                <div class="card-icon">👤</div>
-                <h2>Account Information</h2>
-                <p>View the details connected to your First Choice Imports customer account.</p>
-                <a href="#accountDetails" class="card-link">VIEW MY DETAILS <span>→</span></a>
-            </article>
-
-        </section>
-
-        <section class="account-details" id="myOrders">
-
-    <div class="details-heading">
-        <div class="details-heading-icon">📦</div>
-        <div>
+        <article class="dashboard-card">
+            <div class="card-icon">📦</div>
             <h2>My Orders</h2>
-            <p>Your purchase history and order updates</p>
+            <p>View your purchases, track order progress and check your order details.</p>
+            <a href="#myOrders" class="card-link">VIEW MY ORDERS <span>→</span></a>
+        </article>
+
+        <article class="dashboard-card">
+            <div class="card-icon">❤️</div>
+            <h2>My Wishlist</h2>
+            <p>Save your favourite products and find them easily whenever you return.</p>
+            <a href="#myWishlist" class="card-link">VIEW MY WISHLIST <span>→</span></a>
+        </article>
+
+        <article class="dashboard-card">
+            <div class="card-icon">👤</div>
+            <h2>Account Information</h2>
+            <p>View the details connected to your First Choice Imports customer account.</p>
+            <a href="#accountDetails" class="card-link">VIEW MY DETAILS <span>→</span></a>
+        </article>
+
+    </section>
+
+    <!-- CUSTOMER ORDERS -->
+
+    <section class="account-details" id="myOrders">
+
+        <div class="details-heading">
+            <div class="details-heading-icon">📦</div>
+            <div>
+                <h2>My Orders</h2>
+                <p>Your purchase history and order updates</p>
+            </div>
         </div>
-    </div>
 
-    <div id="ordersContainer">
-        <p style="color:#999eaf; font-size:13px;">
-            Loading your orders...
-        </p>
-    </div>
+        <div id="ordersContainer">
+            <p style="color:#999eaf; font-size:13px;">
+                Loading your orders...
+            </p>
+        </div>
 
-</section>
+    </section>
 
-        <section class="account-details" id="accountDetails">
+    <!-- CUSTOMER WISHLIST -->
 
-            <div class="details-heading">
-                <div class="details-heading-icon">👤</div>
-                <div>
-                    <h2>Account Information</h2>
-                    <p>Your registered customer details</p>
-                </div>
+    <section class="account-details" id="myWishlist">
+
+        <div class="details-heading">
+            <div class="details-heading-icon">❤️</div>
+            <div>
+                <h2>My Wishlist</h2>
+                <p>Your saved favourite products</p>
             </div>
+        </div>
 
-            <div class="detail-row">
-                <span class="detail-label">Full Name</span>
-                <span class="detail-value" id="customerName">Loading...</span>
+        <div id="wishlistContainer">
+            <p style="color:#999eaf; font-size:13px;">
+                Loading your wishlist...
+            </p>
+        </div>
+
+    </section>
+
+    <!-- ACCOUNT INFORMATION -->
+
+    <section class="account-details" id="accountDetails">
+
+        <div class="details-heading">
+            <div class="details-heading-icon">👤</div>
+            <div>
+                <h2>Account Information</h2>
+                <p>Your registered customer details</p>
             </div>
+        </div>
 
-            <div class="detail-row">
-                <span class="detail-label">Email Address</span>
-                <span class="detail-value" id="customerEmail">Loading...</span>
-            </div>
+        <div class="detail-row">
+            <span class="detail-label">Full Name</span>
+            <span class="detail-value" id="customerName">Loading...</span>
+        </div>
 
-            <div class="detail-row">
-                <span class="detail-label">Account Status</span>
-                <span class="detail-value" id="accountStatus">Loading...</span>
-            </div>
+        <div class="detail-row">
+            <span class="detail-label">Email Address</span>
+            <span class="detail-value" id="customerEmail">Loading...</span>
+        </div>
 
-        </section>
+        <div class="detail-row">
+            <span class="detail-label">Account Status</span>
+            <span class="detail-value" id="accountStatus">Loading...</span>
+        </div>
 
-        <p id="pageMessage" role="status" aria-live="polite"></p>
+    </section>
 
-    </main>
+    <p id="pageMessage" role="status" aria-live="polite"></p>
 
-    <footer>
-        © 2026 First Choice Imports. All rights reserved.
-    </footer>
+</main>
 
-    <script type="module">
-        import { supabase } from '../js/supabase.js';
+<footer>
+    © 2026 First Choice Imports. All rights reserved.
+</footer>
 
-        const welcomeName = document.getElementById('welcomeName');
-        const customerName = document.getElementById('customerName');
-        const customerEmail = document.getElementById('customerEmail');
-        const accountStatus = document.getElementById('accountStatus');
-        const pageMessage = document.getElementById('pageMessage');
-        const logoutButton = document.getElementById('logoutButton');
+<script type="module">
+    import { supabase } from '../js/supabase.js';
 
-        const ordersContainer = document.getElementById('ordersContainer');
+    const welcomeName = document.getElementById('welcomeName');
+    const customerName = document.getElementById('customerName');
+    const customerEmail = document.getElementById('customerEmail');
+    const accountStatus = document.getElementById('accountStatus');
+    const pageMessage = document.getElementById('pageMessage');
+    const logoutButton = document.getElementById('logoutButton');
 
-async function loadCustomerOrders(user) {
-    ordersContainer.innerHTML = `
-        <p style="color:#999eaf; font-size:13px;">
-            Loading your orders...
-        </p>
-    `;
+    const ordersContainer = document.getElementById('ordersContainer');
+    const wishlistContainer = document.getElementById('wishlistContainer');
 
-    try {
-        const { data: orders, error } = await supabase
-            .from('orders')
-            .select('id, customer_name, order_items, total_amount, status, created_at')
-            .eq('email', user.email)
-            .order('created_at', { ascending: false });
+    // LOAD CUSTOMER ORDERS
 
-        if (error) throw error;
+    async function loadCustomerOrders(user) {
+        ordersContainer.innerHTML = `
+            <p style="color:#999eaf; font-size:13px;">
+                Loading your orders...
+            </p>
+        `;
 
-        if (!orders || orders.length === 0) {
-            ordersContainer.innerHTML = `
-                <div style="text-align:center; padding:30px 15px;">
-                    <div style="font-size:35px; margin-bottom:12px;">🛍️</div>
-                    <h3 style="color:#f5f6ff; margin-bottom:10px;">
-                        No orders yet
-                    </h3>
-                    <p style="color:#999eaf; font-size:13px; line-height:1.8;">
-                        Your purchases will appear here when you place an order.
-                    </p>
-                    <a href="../index.html#products" class="card-link">
-                        START SHOPPING →
-                    </a>
-                </div>
-            `;
-            return;
-        }
+        try {
+            const { data: orders, error } = await supabase
+                .from('orders')
+                .select('id, customer_name, order_items, total_amount, status, created_at')
+                .eq('email', user.email)
+                .order('created_at', { ascending: false });
 
-        ordersContainer.innerHTML = '';
+            if (error) throw error;
 
-        orders.forEach(order => {
-            const orderCard = document.createElement('div');
-            orderCard.style.cssText = `
-                padding:22px;
-                margin-top:16px;
-                border:1px solid rgba(84,200,255,.17);
-                border-radius:13px;
-                background:rgba(8,12,24,.65);
-            `;
+            if (!orders || orders.length === 0) {
+                ordersContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🛍️</div>
+                        <h3>No orders yet</h3>
+                        <p>Your purchases will appear here when you place an order.</p>
+                        <a href="../index.html#products" class="card-link">
+                            START SHOPPING →
+                        </a>
+                    </div>
+                `;
+                return;
+            }
 
-            const orderDate = order.created_at
-                ? new Date(order.created_at).toLocaleDateString()
-                : 'Date unavailable';
+            ordersContainer.innerHTML = '';
 
-            const items = Array.isArray(order.order_items)
-                ? order.order_items
-                : [];
+            orders.forEach(order => {
+                const orderCard = document.createElement('div');
+                orderCard.className = 'order-card';
 
-            const productNames = items.map(item => {
-                if (typeof item === 'string') return item;
-                return item.name || item.product_name || 'Product';
+                const orderDate = order.created_at
+                    ? new Date(order.created_at).toLocaleDateString()
+                    : 'Date unavailable';
+
+                const items = Array.isArray(order.order_items)
+                    ? order.order_items
+                    : [];
+
+                const productNames = items.map(item => {
+                    if (typeof item === 'string') return item;
+                    return item.name || item.product_name || 'Product';
+                });
+
+                const status = (order.status || 'pending').replaceAll('_', ' ');
+
+                const heading = document.createElement('h3');
+                heading.textContent = `Order #${order.id.slice(0, 8).toUpperCase()}`;
+
+                const date = document.createElement('p');
+                date.style.cssText = 'color:#999eaf; font-size:12px; margin-bottom:12px;';
+                date.textContent = `Date: ${orderDate}`;
+
+                const products = document.createElement('p');
+                products.style.cssText = 'color:#dce7f5; font-size:13px; line-height:1.8; margin-bottom:12px;';
+                products.textContent = `Products: ${productNames.length ? productNames.join(', ') : 'Order details unavailable'}`;
+
+                const total = document.createElement('p');
+                total.style.cssText = 'color:#80d9ff; font-size:14px; font-weight:700; margin-bottom:10px;';
+                total.textContent = `Total: ₦${Number(order.total_amount || 0).toLocaleString('en-NG', { minimumFractionDigits: 2 })}`;
+
+                const orderStatus = document.createElement('p');
+                orderStatus.style.cssText = 'color:#b9a1ff; font-size:12px; font-weight:700; text-transform:capitalize;';
+                orderStatus.textContent = `Status: ${status}`;
+
+                orderCard.append(heading, date, products, total, orderStatus);
+                ordersContainer.appendChild(orderCard);
             });
 
-            const status = (order.status || 'pending').replaceAll('_', ' ');
-
-            const heading = document.createElement('h3');
-            heading.style.cssText = 'font-size:15px; margin-bottom:10px;';
-            heading.textContent = `Order #${order.id.slice(0, 8).toUpperCase()}`;
-
-            const date = document.createElement('p');
-            date.style.cssText = 'color:#999eaf; font-size:12px; margin-bottom:12px;';
-            date.textContent = `Date: ${orderDate}`;
-
-            const products = document.createElement('p');
-            products.style.cssText = 'color:#dce7f5; font-size:13px; line-height:1.8; margin-bottom:12px;';
-            products.textContent = `Products: ${productNames.length ? productNames.join(', ') : 'Order details unavailable'}`;
-
-            const total = document.createElement('p');
-            total.style.cssText = 'color:#80d9ff; font-size:14px; font-weight:700; margin-bottom:10px;';
-            total.textContent = `Total: ₦${Number(order.total_amount || 0).toLocaleString('en-NG', { minimumFractionDigits: 2 })}`;
-
-            const orderStatus = document.createElement('p');
-            orderStatus.style.cssText = 'color:#b9a1ff; font-size:12px; font-weight:700; text-transform:capitalize;';
-            orderStatus.textContent = `Status: ${status}`;
-
-            orderCard.append(heading, date, products, total, orderStatus);
-            ordersContainer.appendChild(orderCard);
-        });
-
-    } catch (error) {
-        console.error('Order loading error:', error);
-        ordersContainer.textContent = 'Unable to load your orders. Please refresh the page.';
+        } catch (error) {
+            console.error('Order loading error:', error);
+            ordersContainer.textContent = 'Unable to load your orders. Please refresh the page.';
+        }
     }
-}
 
-        async function loadCustomerAccount() {
-            try {
-                const { data, error } = await supabase.auth.getUser();
+    // LOAD CUSTOMER WISHLIST
 
-                if (error || !data.user) {
-                    window.location.replace('login.html');
+    async function loadCustomerWishlist(user) {
+        wishlistContainer.textContent = 'Loading your wishlist...';
+
+        try {
+            const { data: wishlist, error } = await supabase
+                .from('wishlists')
+                .select(`
+                    id,
+                    product_id,
+                    created_at,
+                    products (
+                        id,
+                        name,
+                        category,
+                        brand,
+                        model,
+                        price,
+                        image_url
+                    )
+                `)
+                .eq('user_id', user.id)
+                .order('created_at', { ascending: false });
+
+            if (error) throw error;
+
+            if (!wishlist || wishlist.length === 0) {
+                wishlistContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">❤️</div>
+                        <h3>Your wishlist is empty</h3>
+                        <p>Save products you love and they will appear here.</p>
+                        <a href="../index.html#products" class="card-link">
+                            EXPLORE PRODUCTS →
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            wishlistContainer.innerHTML = '';
+
+            wishlist.forEach(item => {
+                const product = Array.isArray(item.products)
+                    ? item.products[0]
+                    : item.products;
+
+                const card = document.createElement('div');
+                card.className = 'wishlist-card';
+
+                if (!product) {
+                    const unavailable = document.createElement('p');
+                    unavailable.style.color = '#999eaf';
+                    unavailable.textContent = 'This product is no longer available.';
+
+                    const removeButton = document.createElement('button');
+                    removeButton.className = 'wishlist-button remove-wishlist';
+                    removeButton.textContent = 'REMOVE';
+                    removeButton.addEventListener('click', () => removeWishlistItem(item.id, user));
+
+                    card.append(unavailable, removeButton);
+                    wishlistContainer.appendChild(card);
                     return;
                 }
 
-                const user = data.user;
-                const fullName = user.user_metadata?.full_name || 'Customer';
+                const imageBox = document.createElement('div');
+                imageBox.className = 'wishlist-image';
 
-                welcomeName.textContent = `Welcome, ${fullName}!`;
-                customerName.textContent = fullName;
-                customerEmail.textContent = user.email || 'Not available';
+                if (product.image_url) {
+                    const image = document.createElement('img');
+                    image.src = product.image_url;
+                    image.alt = product.name || 'Saved product';
+                    image.loading = 'lazy';
+                    image.onerror = () => {
+                        imageBox.textContent = 'Image unavailable';
+                    };
+                    imageBox.appendChild(image);
+                } else {
+                    imageBox.textContent = 'No image';
+                }
 
-                accountStatus.textContent = user.email_confirmed_at
-                    ? '✓ Verified'
-                    : 'Email verification pending';
+                const info = document.createElement('div');
+                info.className = 'wishlist-info';
 
+                const name = document.createElement('h3');
+                name.textContent = product.name || 'Unnamed product';
 
-                    await loadCustomerOrders(user);
+                const category = document.createElement('p');
+                category.textContent = product.category || 'Electronics';
 
-            } catch (error) {
-                pageMessage.textContent = 'Unable to load your account. Please log in again.';
-            }
+                const price = document.createElement('p');
+                price.className = 'wishlist-price';
+                price.textContent = `₦${Number(product.price || 0).toLocaleString('en-NG')}`;
+
+                const actions = document.createElement('div');
+                actions.className = 'wishlist-actions';
+
+                const shopLink = document.createElement('a');
+                shopLink.href = '../index.html#products';
+                shopLink.className = 'wishlist-button';
+                shopLink.textContent = 'VIEW PRODUCTS';
+
+                const removeButton = document.createElement('button');
+                removeButton.className = 'wishlist-button remove-wishlist';
+                removeButton.textContent = 'REMOVE';
+                removeButton.addEventListener('click', () => removeWishlistItem(item.id, user));
+
+                actions.append(shopLink, removeButton);
+                info.append(name, category, price, actions);
+                card.append(imageBox, info);
+
+                wishlistContainer.appendChild(card);
+            });
+
+        } catch (error) {
+            console.error('Wishlist loading error:', error);
+            wishlistContainer.textContent = 'Unable to load your wishlist. Please refresh the page.';
         }
+    }
 
-        logoutButton.addEventListener('click', async () => {
-            logoutButton.disabled = true;
-            logoutButton.textContent = 'LOGGING OUT...';
+    // REMOVE PRODUCT FROM WISHLIST
 
-            try {
-                const { error } = await supabase.auth.signOut();
+    async function removeWishlistItem(wishlistId, user) {
+        const confirmed = window.confirm('Remove this product from your wishlist?');
 
-                if (error) throw error;
+        if (!confirmed) return;
 
+        try {
+            const { error } = await supabase
+                .from('wishlists')
+                .delete()
+                .eq('id', wishlistId)
+                .eq('user_id', user.id);
+
+            if (error) throw error;
+
+            await loadCustomerWishlist(user);
+
+        } catch (error) {
+            console.error('Wishlist removal error:', error);
+            pageMessage.textContent = 'Unable to remove this product. Please try again.';
+        }
+    }
+
+    // LOAD CUSTOMER ACCOUNT
+
+    async function loadCustomerAccount() {
+        try {
+            const { data, error } = await supabase.auth.getUser();
+
+            if (error || !data.user) {
                 window.location.replace('login.html');
-
-            } catch (error) {
-                pageMessage.textContent = error.message || 'Unable to log out. Please try again.';
-                logoutButton.disabled = false;
-                logoutButton.textContent = '↗ LOG OUT';
+                return;
             }
-        });
 
-        loadCustomerAccount();
-    </script>
+            const user = data.user;
+            const fullName = user.user_metadata?.full_name || 'Customer';
+
+            welcomeName.textContent = `Welcome, ${fullName}!`;
+            customerName.textContent = fullName;
+            customerEmail.textContent = user.email || 'Not available';
+
+            accountStatus.textContent = user.email_confirmed_at
+                ? '✓ Verified'
+                : 'Email verification pending';
+
+            await Promise.all([
+                loadCustomerOrders(user),
+                loadCustomerWishlist(user)
+            ]);
+
+        } catch (error) {
+            console.error('Account loading error:', error);
+            pageMessage.textContent = 'Unable to load your account. Please log in again.';
+        }
+    }
+
+    // LOG OUT
+
+    logoutButton.addEventListener('click', async () => {
+        logoutButton.disabled = true;
+        logoutButton.textContent = 'LOGGING OUT...';
+
+        try {
+            const { error } = await supabase.auth.signOut();
+
+            if (error) throw error;
+
+            window.location.replace('login.html');
+
+        } catch (error) {
+            pageMessage.textContent = error.message || 'Unable to log out. Please try again.';
+            logoutButton.disabled = false;
+            logoutButton.textContent = 'LOG OUT';
+        }
+    });
+
+    loadCustomerAccount();
+</script>
 
 </body>
 </html>
