@@ -4,6 +4,7 @@ import { supabase } from './supabase.js';
 const productGrid = document.getElementById('liveProductGrid');
 const productStatus = document.getElementById('liveProductStatus');
 
+// Escape text before displaying it in HTML
 function escapeHTML(value) {
     return String(value ?? '').replace(/[&<>"']/g, character => ({
         '&': '&amp;',
@@ -14,6 +15,7 @@ function escapeHTML(value) {
     })[character]);
 }
 
+// Format prices in Nigerian Naira
 function formatPrice(price) {
     if (price === null || price === undefined) {
         return 'Contact for price';
@@ -26,7 +28,362 @@ function formatPrice(price) {
     }).format(Number(price));
 }
 
+
+// ENQUIRY FORM STYLES
+const enquiryStyles = document.createElement('style');
+
+enquiryStyles.textContent = `
+    .enquiry-dialog {
+        width: min(92%, 520px);
+        max-height: 90vh;
+        overflow-y: auto;
+        margin: auto;
+        padding: 0;
+        border: 1px solid rgba(84, 200, 255, 0.35);
+        border-radius: 18px;
+        background: #10121e;
+        color: #f5f6ff;
+        box-shadow: 0 20px 80px rgba(0,0,0,0.7);
+    }
+
+    .enquiry-dialog::backdrop {
+        background: rgba(0,0,0,0.8);
+        backdrop-filter: blur(7px);
+    }
+
+    .enquiry-container {
+        padding: 28px;
+    }
+
+    .enquiry-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .enquiry-header h2 {
+        font-size: 25px;
+        margin: 5px 0;
+    }
+
+    .enquiry-header p {
+        color: #999eaf;
+        font-size: 13px;
+    }
+
+    .enquiry-close {
+        border: none;
+        background: transparent;
+        color: white;
+        font-size: 27px;
+        cursor: pointer;
+    }
+
+    .enquiry-product {
+        padding: 13px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        background: rgba(84, 200, 255, 0.08);
+        border: 1px solid rgba(84, 200, 255, 0.2);
+    }
+
+    .enquiry-product small {
+        display: block;
+        color: #54c8ff;
+        margin-bottom: 5px;
+    }
+
+    .enquiry-product strong {
+        font-size: 16px;
+    }
+
+    .enquiry-form label {
+        display: block;
+        margin: 14px 0 7px;
+        font-size: 13px;
+        color: #d8dbea;
+    }
+
+    .enquiry-form input,
+    .enquiry-form textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px;
+        border: 1px solid #303447;
+        border-radius: 8px;
+        background: #080910;
+        color: #fff;
+        font: inherit;
+        outline: none;
+    }
+
+    .enquiry-form input:focus,
+    .enquiry-form textarea:focus {
+        border-color: #54c8ff;
+    }
+
+    .enquiry-form textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .enquiry-submit {
+        width: 100%;
+        margin-top: 20px;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(100deg, #54c8ff, #8875ff);
+        color: #080910;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .enquiry-submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .enquiry-feedback {
+        margin-top: 14px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 500px) {
+        .enquiry-container {
+            padding: 20px;
+        }
+
+        .enquiry-header h2 {
+            font-size: 21px;
+        }
+    }
+`;
+
+document.head.appendChild(enquiryStyles);
+
+
+// CREATE THE ENQUIRY FORM
+const enquiryDialog = document.createElement('dialog');
+
+enquiryDialog.className = 'enquiry-dialog';
+
+enquiryDialog.innerHTML = `
+    <div class="enquiry-container">
+
+        <div class="enquiry-header">
+            <div>
+                <p style="color:#54c8ff; font-size:11px; letter-spacing:2px;">
+                    FIRST CHOICE IMPORTS
+                </p>
+                <h2>Product Enquiry</h2>
+                <p>Send us a message about this product.</p>
+            </div>
+
+            <button type="button" class="enquiry-close"
+                aria-label="Close enquiry form">&times;</button>
+        </div>
+
+        <div class="enquiry-product">
+            <small>SELECTED PRODUCT</small>
+            <strong id="enquiryProductName"></strong>
+        </div>
+
+        <form class="enquiry-form" id="productEnquiryForm">
+
+            <label for="enquiryName">Full Name</label>
+            <input type="text" id="enquiryName"
+                name="customer_name" required maxlength="100"
+                placeholder="Enter your full name">
+
+            <label for="enquiryEmail">Email Address</label>
+            <input type="email" id="enquiryEmail"
+                name="email" required maxlength="254"
+                placeholder="Enter your email address">
+
+            <label for="enquiryPhone">Phone Number</label>
+            <input type="tel" id="enquiryPhone"
+                name="phone" required maxlength="25"
+                placeholder="Enter your phone number">
+
+            <label for="enquiryMessage">Your Enquiry</label>
+            <textarea id="enquiryMessage"
+                name="message" required maxlength="2000"
+                placeholder="What would you like to know about this product?"></textarea>
+
+            <button type="submit" class="enquiry-submit">
+                Submit Enquiry
+            </button>
+
+            <p class="enquiry-feedback" id="enquiryFeedback"
+                role="status" aria-live="polite"></p>
+
+        </form>
+    </div>
+`;
+
+document.body.appendChild(enquiryDialog);
+
+const enquiryForm = document.getElementById('productEnquiryForm');
+const enquiryFeedback = document.getElementById('enquiryFeedback');
+const enquirySubmit = enquiryForm.querySelector('.enquiry-submit');
+
+let selectedProduct = null;
+
+
+// CLOSE THE FORM
+enquiryDialog.querySelector('.enquiry-close')
+    .addEventListener('click', () => {
+        enquiryDialog.close();
+    });
+
+enquiryDialog.addEventListener('click', event => {
+    if (event.target === enquiryDialog) {
+        enquiryDialog.close();
+    }
+});
+
+
+// OPEN THE FORM FOR THE SELECTED PRODUCT
+async function openEnquiryForm(product) {
+
+    selectedProduct = product;
+
+    document.getElementById('enquiryProductName').textContent =
+        product.name;
+
+    enquiryForm.reset();
+
+    enquiryFeedback.textContent = '';
+    enquiryFeedback.style.color = '#999eaf';
+
+    enquirySubmit.disabled = false;
+    enquirySubmit.textContent = 'Submit Enquiry';
+
+    // Check whether the visitor is logged in
+    const { data: { user }, error } = await supabase.auth.getUser();
+
+    if (error) {
+        console.error('Unable to check customer account:', error.message);
+    }
+
+    if (user) {
+        const fullName = user.user_metadata?.full_name || '';
+
+        document.getElementById('enquiryName').value = fullName;
+        document.getElementById('enquiryEmail').value = user.email || '';
+    }
+
+    if (!enquiryDialog.open) {
+        enquiryDialog.showModal();
+    }
+}
+
+
+// HANDLE ENQUIRY BUTTON CLICKS
+productGrid.addEventListener('click', event => {
+
+    const enquiryButton = event.target.closest('.product-enquire');
+
+    if (!enquiryButton) return;
+
+    event.preventDefault();
+
+    const productId = enquiryButton.dataset.productId;
+
+    const product = currentProducts.find(item =>
+        String(item.id) === String(productId)
+    );
+
+    if (product) {
+        openEnquiryForm(product);
+    }
+});
+
+
+// SUBMIT ENQUIRY TO SUPABASE
+enquiryForm.addEventListener('submit', async event => {
+
+    event.preventDefault();
+
+    if (!selectedProduct) {
+        enquiryFeedback.textContent = 'Please select a product.';
+        return;
+    }
+
+    const customerName = document.getElementById('enquiryName')
+        .value.trim();
+
+    const email = document.getElementById('enquiryEmail')
+        .value.trim();
+
+    const phone = document.getElementById('enquiryPhone')
+        .value.trim();
+
+    const message = document.getElementById('enquiryMessage')
+        .value.trim();
+
+    if (!customerName || !email || !phone || !message) {
+        enquiryFeedback.textContent = 'Please complete all fields.';
+        enquiryFeedback.style.color = '#ff8585';
+        return;
+    }
+
+    enquirySubmit.disabled = true;
+    enquirySubmit.textContent = 'Submitting...';
+
+    enquiryFeedback.textContent = '';
+
+    const { error } = await supabase
+        .from('enquiries')
+        .insert([{
+            customer_name: customerName,
+            email: email,
+            phone: phone,
+            message: message,
+            product_id: selectedProduct.id,
+            status: 'new'
+        }]);
+
+    if (error) {
+
+        console.error('Enquiry submission failed:', error.message);
+
+        enquiryFeedback.textContent =
+            'We could not submit your enquiry. Please try again.';
+
+        enquiryFeedback.style.color = '#ff8585';
+
+        enquirySubmit.disabled = false;
+        enquirySubmit.textContent = 'Submit Enquiry';
+
+        return;
+    }
+
+    enquiryFeedback.textContent =
+        'Your enquiry has been submitted successfully! Our team will get back to you.';
+
+    enquiryFeedback.style.color = '#72e6a5';
+
+    enquiryForm.reset();
+    enquirySubmit.textContent = 'Submitted Successfully';
+
+    setTimeout(() => {
+        enquiryDialog.close();
+    }, 2500);
+});
+
+
+// STORE PRODUCTS IN MEMORY
+let currentProducts = [];
+
+
+// LOAD PRODUCTS FROM SUPABASE
 async function loadProducts() {
+
     if (!productGrid || !productStatus) {
         console.error('Storefront product elements were not found.');
         return;
@@ -42,11 +399,16 @@ async function loadProducts() {
 
     if (error) {
         console.error('Unable to load products:', error.message);
-        productStatus.textContent = 'We could not load products. Please try again later.';
+
+        productStatus.textContent =
+            'We could not load products. Please try again later.';
+
         return;
     }
 
-    if (!products || products.length === 0) {
+    currentProducts = products || [];
+
+    if (currentProducts.length === 0) {
         productGrid.innerHTML = '';
         productStatus.textContent = 'New products will appear here soon.';
         return;
@@ -54,9 +416,11 @@ async function loadProducts() {
 
     productStatus.textContent = '';
 
-    productGrid.innerHTML = products.map(product => {
+    productGrid.innerHTML = currentProducts.map(product => {
+
         const image = product.image_url
-            ? `<img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name)}" loading="lazy">`
+            ? `<img src="${escapeHTML(product.image_url)}"
+                alt="${escapeHTML(product.name)}" loading="lazy">`
             : '';
 
         const stock = Number(product.stock_quantity) > 0
@@ -65,18 +429,23 @@ async function loadProducts() {
 
         return `
             <article class="product-card live-product-card">
+
                 <div class="product-image">
                     ${image}
                 </div>
 
                 <div class="product-info">
+
                     <span class="product-category">
                         ${escapeHTML(product.category)}
                     </span>
 
                     <h3>${escapeHTML(product.name)}</h3>
 
-                    <p>${escapeHTML(product.brand || '')} ${escapeHTML(product.model || '')}</p>
+                    <p>
+                        ${escapeHTML(product.brand || '')}
+                        ${escapeHTML(product.model || '')}
+                    </p>
 
                     <p>${escapeHTML(product.description || '')}</p>
 
@@ -84,9 +453,11 @@ async function loadProducts() {
 
                     <p class="product-stock">${stock}</p>
 
-                    <a href="#contact" class="product-enquire">
-                        Enquire Now
+                    <a href="#" class="product-enquire"
+                        data-product-id="${escapeHTML(product.id)}">
+                        Make an Enquiry
                     </a>
+
                 </div>
             </article>
         `;
