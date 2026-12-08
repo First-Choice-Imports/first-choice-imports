@@ -340,7 +340,7 @@
                         aria-label="Show password"
                         title="Show password"
                     >
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <svg id="eyeIcon" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
                             <circle cx="12" cy="12" r="3"/>
                         </svg>
@@ -367,8 +367,6 @@
 
     </main>
 
- 
-
 <script type="module">
     import { supabase } from '../js/supabase.js';
 
@@ -377,6 +375,7 @@
     const message = document.getElementById('message');
     const passwordInput = document.getElementById('password');
     const togglePassword = document.getElementById('togglePassword');
+    const eyeIcon = document.getElementById('eyeIcon');
 
     function showMessage(text, type) {
         message.textContent = text;
@@ -397,17 +396,34 @@
         );
     }
 
-    // Show or hide password
+    // Toggle password visibility and icon
     togglePassword.addEventListener('click', () => {
         const isHidden = passwordInput.type === 'password';
+
         passwordInput.type = isHidden ? 'text' : 'password';
 
-        togglePassword.setAttribute(
-            'aria-label',
-            isHidden ? 'Hide password' : 'Show password'
-        );
+        if (isHidden) {
+            // Show the slash when password is visible
+            eyeIcon.innerHTML = `
+                <path d="M3 3L21 21"/>
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                <path d="M9.9 5.2A10.5 10.5 0 0 1 12 5c6.5 0 10 7 10 7a16.6 16.6 0 0 1-3.1 3.9"/>
+                <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10.8 10.8 0 0 0 4-.8"/>
+            `;
 
-        togglePassword.title = isHidden ? 'Hide password' : 'Show password';
+            togglePassword.setAttribute('aria-label', 'Hide password');
+            togglePassword.title = 'Hide password';
+
+        } else {
+            // Restore the open eye when password is hidden
+            eyeIcon.innerHTML = `
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+            `;
+
+            togglePassword.setAttribute('aria-label', 'Show password');
+            togglePassword.title = 'Show password';
+        }
     });
 
     // Login and identify the account type
@@ -473,8 +489,6 @@
         }
     });
 </script>
-
-
 
 </body>
 </html>
