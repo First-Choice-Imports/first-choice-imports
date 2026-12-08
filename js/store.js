@@ -622,9 +622,29 @@ async function loadProducts() {
                     </a>
 
                     <a href="./product-details.html?id=${encodeURIComponent(product.id)}"
-                        class="product-details-link">
-                        VIEW PRODUCT DETAILS →
-                    </a>
+    class="product-details-link"
+    style="
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: 100%;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        margin-top: 12px;
+        padding: 14px 15px;
+        box-sizing: border-box;
+        border: 1px solid rgba(136, 117, 255, 0.7);
+        border-radius: 9px;
+        background: rgba(136, 117, 255, 0.12);
+        color: #c4b8ff;
+        font-size: 12px;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+    ">
+    VIEW PRODUCT DETAILS →
+</a>
 
                     <button type="button"
                         class="product-wishlist"
