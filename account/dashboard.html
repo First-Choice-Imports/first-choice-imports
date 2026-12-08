@@ -506,6 +506,80 @@
                 transition-duration: .01ms !important;
             }
         }
+
+
+/* CUSTOMER ORDERS - RESPONSIVE LAYOUT FIX */
+
+.account-details,
+#ordersContainer {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.order-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.order-card h3,
+.order-card p {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: normal;
+}
+
+@media (max-width: 650px) {
+    .account-details {
+        width: 100%;
+        padding: 18px 15px;
+        overflow: hidden;
+    }
+
+    .order-card {
+        padding: 16px 13px;
+        gap: 0;
+    }
+
+    .order-card h3 {
+        font-size: 14px;
+    }
+
+    .order-card p {
+        line-height: 1.7 !important;
+    }
+
+    .details-heading {
+        min-width: 0;
+    }
+
+    .details-heading > div:last-child {
+        min-width: 0;
+    }
+
+    .details-heading h2 {
+        font-size: 18px;
+    }
+
+    main {
+        min-width: 0;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+}
+
     </style>
 </head>
 
