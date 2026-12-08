@@ -169,6 +169,39 @@ enquiryStyles.textContent = `
         transition: 0.3s ease;
     }
 
+
+/* VIEW PRODUCT DETAILS BUTTON */
+
+/* VIEW PRODUCT DETAILS BUTTON */
+.product-details-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px 15px;
+    border: 1px solid rgba(136, 117, 255, 0.6);
+    border-radius: 9px;
+    background: rgba(136, 117, 255, 0.08);
+    color: #b8aaff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: 0.3s ease;
+}
+
+.product-details-link:hover {
+    background: linear-gradient(100deg, #8875ff, #54c8ff);
+    color: #080910;
+    border-color: transparent;
+    box-shadow: 0 0 20px rgba(136, 117, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+
     .product-wishlist:hover {
         background: linear-gradient(100deg, #54c8ff, #8875ff);
         color: #080910;
@@ -586,6 +619,11 @@ async function loadProducts() {
                     <a href="#" class="product-enquire"
                         data-product-id="${escapeHTML(product.id)}">
                         Make an Enquiry
+                    </a>
+
+                    <a href="./product-details.html?id=${encodeURIComponent(product.id)}"
+                        class="product-details-link">
+                        VIEW PRODUCT DETAILS →
                     </a>
 
                     <button type="button"

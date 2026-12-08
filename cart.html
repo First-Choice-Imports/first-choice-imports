@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | First Choice Imports</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080910;
+            color: #f5f6ff;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        header {
+            min-height: 85px;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #54c8ff;
+        }
+
+        header a {
+            color: #54c8ff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        main {
+            width: min(1100px, 90%);
+            margin: 55px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 35px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 35px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #999eaf;
+            font-size: 14px;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 115px 1fr;
+            gap: 20px;
+            padding: 20px;
+            background: #10121e;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 14px;
+        }
+
+        .cart-item img {
+            width: 115px;
+            height: 115px;
+            object-fit: contain;
+            background: #080910;
+            border-radius: 10px;
+        }
+
+        .item-details h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 8px;
+        }
+
+        .item-details p {
+            color: #54c8ff;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .item-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid #303447;
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .quantity-control button {
+            width: 34px;
+            height: 32px;
+            border: none;
+            background: #181c2b;
+            color: white;
+            cursor: pointer;
+        }
+
+        .quantity-control span {
+            min-width: 35px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .remove-button {
+            border: none;
+            background: transparent;
+            color: #ff8585;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .summary {
+            padding: 25px;
+            background: #10121e;
+            border: 1px solid rgba(84,200,255,.2);
+            border-radius: 14px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .summary h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 18px;
+            color: #b8bdcc;
+            font-size: 14px;
+        }
+
+        .summary-total {
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,.1);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .checkout-button {
+            display: block;
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: linear-gradient(100deg, #54c8ff, #8875ff);
+            color: #080910;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            color: #54c8ff;
+            text-decoration: none;
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 75px 20px;
+            background: #10121e;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,.08);
+        }
+
+        .empty-cart .icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 12px;
+        }
+
+        .empty-cart p {
+            color: #999eaf;
+            margin-bottom: 25px;
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            padding: 13px 22px;
+            background: #54c8ff;
+            color: #080910;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media(max-width: 800px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .summary {
+                position: static;
+            }
+        }
+
+        @media(max-width: 500px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            main {
+                margin: 35px auto;
+            }
+
+            .cart-item {
+                grid-template-columns: 85px 1fr;
+                gap: 13px;
+                padding: 13px;
+            }
+
+            .cart-item img {
+                width: 85px;
+                height: 85px;
+            }
+
+            .page-heading h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FIRST CHOICE <span>IMPORTS</span></div>
+    <a href="./index.html">← Back to Store</a>
+</header>
+
+<main>
+    <div class="page-heading">
+        <h1>Shopping Cart</h1>
+        <p>Review your selected products before checkout.</p>
+    </div>
+
+    <div id="cartContent">
+        <div class="empty-cart">
+            <div class="icon">🛒</div>
+            <h2>Your cart is empty</h2>
+            <p>You haven't added any products to your cart yet.</p>
+            <a href="./index.html">Explore Products</a>
+        </div>
+    </div>
+</main>
+
+<script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const cartContent = document.getElementById('cartContent');
+
+    let cartProducts = [];
+
+    function getCart() {
+        try {
+            const saved = JSON.parse(localStorage.getItem('firstChoiceCart') || '[]');
+            return Array.isArray(saved) ? saved : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveCart() {
+        localStorage.setItem('firstChoiceCart', JSON.stringify(
+            cartProducts.map(item => ({
+                id: item.id,
+                quantity: item.quantity
+            }))
+        ));
+    }
+
+    function formatPrice(price) {
+        return new Intl.NumberFormat('en-NG', {
+            style: 'currency',
+            currency: 'NGN',
+            maximumFractionDigits: 2
+        }).format(Number(price));
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, character => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        })[character]);
+    }
+
+    async function loadCart() {
+        const savedCart = getCart();
+
+        if (!savedCart.length) {
+            cartProducts = [];
+            renderCart();
+            return;
+        }
+
+        const validItems = savedCart.filter(item =>
+            item && typeof item.id === 'string' &&
+            Number.isInteger(item.quantity) && item.quantity > 0
+        );
+
+        const ids = [...new Set(validItems.map(item => item.id))];
+
+        if (!ids.length) {
+            cartProducts = [];
+            saveCart();
+            renderCart();
+            return;
+        }
+
+        const { data, error } = await supabase
+            .from('products')
+            .select('id, name, price, image_url, stock_quantity, is_published')
+            .in('id', ids)
+            .eq('is_published', true);
+
+        if (error) {
+            cartContent.textContent = 'Unable to load your cart. Please refresh the page.';
+            console.error(error);
+            return;
+        }
+
+        cartProducts = (data || []).map(product => {
+            const saved = validItems.find(item => item.id === product.id);
+            const stock = Math.max(0, Number(product.stock_quantity) || 0);
+
+            return {
+                ...product,
+                quantity: Math.min(saved.quantity, stock)
+            };
+        }).filter(item => item.quantity > 0);
+
+        saveCart();
+        renderCart();
+    }
+
+    function renderCart() {
+        if (!cartProducts.length) {
+            cartContent.innerHTML = `
+                <div class="empty-cart">
+                    <div class="icon">🛒</div>
+                    <h2>Your cart is empty</h2>
+                    <p>You haven't added any products to your cart yet.</p>
+                    <a href="./index.html">Explore Products</a>
+                </div>
+            `;
+            return;
+        }
+
+        const subtotal = cartProducts.reduce((total, item) =>
+            total + Number(item.price) * item.quantity, 0
+        );
+
+        const totalItems = cartProducts.reduce((total, item) =>
+            total + item.quantity, 0
+        );
+
+        cartContent.innerHTML = `
+            <div class="cart-layout">
+
+                <div class="cart-items">
+                    ${cartProducts.map(item => `
+                        <article class="cart-item">
+
+                            <img src="${escapeHTML(item.image_url || '')}"
+                                alt="${escapeHTML(item.name)}">
+
+                            <div class="item-details">
+                                <h3>${escapeHTML(item.name)}</h3>
+
+                                <p>${formatPrice(item.price)}</p>
+
+                                <div class="item-controls">
+
+                                    <div class="quantity-control">
+                                        <button type="button"
+                                            data-action="decrease"
+                                            data-id="${escapeHTML(item.id)}">−</button>
+
+                                        <span>${item.quantity}</span>
+
+                                        <button type="button"
+                                            data-action="increase"
+                                            data-id="${escapeHTML(item.id)}"
+                                            ${item.quantity >= Number(item.stock_quantity) ? 'disabled' : ''}>+</button>
+                                    </div>
+
+                                    <button type="button"
+                                        class="remove-button"
+                                        data-action="remove"
+                                        data-id="${escapeHTML(item.id)}">
+                                        Remove
+                                    </button>
+
+                                </div>
+                            </div>
+                        </article>
+                    `).join('')}
+                </div>
+
+                <aside class="summary">
+                    <h2>Order Summary</h2>
+
+                    <div class="summary-row">
+                        <span>Items (${totalItems})</span>
+                        <span>${formatPrice(subtotal)}</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery</span>
+                        <span>Calculated later</span>
+                    </div>
+
+                    <div class="summary-row summary-total">
+                        <span>Subtotal</span>
+                        <span>${formatPrice(subtotal)}</span>
+                    </div>
+
+                    <button type="button" class="checkout-button"
+                        id="checkoutButton">
+                        Proceed to Checkout
+                    </button>
+
+                    <a href="./index.html" class="continue-shopping">
+                        Continue Shopping
+                    </a>
+                </aside>
+
+            </div>
+        `;
+
+        document.getElementById('checkoutButton')
+    .addEventListener('click', () => {
+        window.location.href = './checkout.html';
+    });
+    }
+
+    cartContent.addEventListener('click', event => {
+        const button = event.target.closest('[data-action]');
+
+        if (!button) return;
+
+        const id = button.dataset.id;
+        const action = button.dataset.action;
+
+        const item = cartProducts.find(product => product.id === id);
+
+        if (!item) return;
+
+        if (action === 'increase') {
+            if (item.quantity < Number(item.stock_quantity)) {
+                item.quantity++;
+            }
+        }
+
+        if (action === 'decrease') {
+            item.quantity--;
+
+            if (item.quantity <= 0) {
+                cartProducts = cartProducts.filter(product => product.id !== id);
+            }
+        }
+
+        if (action === 'remove') {
+            cartProducts = cartProducts.filter(product => product.id !== id);
+        }
+
+        saveCart();
+        renderCart();
+    });
+
+    loadCart();
+</script>
+
+</body>
+</html>

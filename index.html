@@ -17,11 +17,41 @@
     </script>
 
     <script type="module" src="js/3d.js"></script>
+
+    <style>
+        .cart-nav {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            color: inherit;
+            text-decoration: none;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: .3s ease;
+        }
+
+        .cart-nav:hover {
+            color: #54c8ff;
+        }
+
+        .cart-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 21px;
+            height: 21px;
+            padding: 0 5px;
+            border-radius: 50px;
+            background: #54c8ff;
+            color: #080910;
+            font-size: 11px;
+            font-weight: 700;
+        }
+    </style>
 </head>
 
 <body>
-
-
 
 <header class="navbar">
     <a href="#" class="logo">
@@ -62,15 +92,20 @@
     </div>
 
     <a href="./account/dashboard.html#myWishlist" class="wishlist-nav">
-    <span class="wishlist-heart">♡</span>
-    <span>Wishlist</span>
-</a>
+        <span class="wishlist-heart">♡</span>
+        <span>Wishlist</span>
+    </a>
+
+    <a href="./cart.html" class="cart-nav">
+        <span>🛒</span>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+    </a>
 
     <a href="#products" class="nav-button">
         Explore Store <span class="button-arrow">↗</span>
     </a>
 </header>
-
 
 <main>
 
@@ -89,55 +124,51 @@
             everyday technology. Quality products. Exceptional value.
         </p>
 
+        <!-- CUSTOMER ACCOUNT WELCOME -->
+        <div class="account-welcome" id="accountWelcome">
 
-<!-- CUSTOMER ACCOUNT WELCOME -->
-<div class="account-welcome" id="accountWelcome">
+            <div class="account-welcome-text">
+                <span class="account-greeting" id="accountGreeting">
+                    Hello, Guest!
+                </span>
 
-    <div class="account-welcome-text">
-        <span class="account-greeting" id="accountGreeting">
-            Hello, Guest!
-        </span>
+                <p id="accountMessage">
+                    Welcome to First Choice Imports. Sign in or create an account to get started.
+                </p>
+            </div>
 
-        <p id="accountMessage">
-            Welcome to First Choice Imports. Sign in or create an account to get started.
-        </p>
-    </div>
+            <div class="account-actions" id="guestAccountActions">
+                <a href="account/login.html" class="account-login-button">
+                    Login
+                </a>
 
-    <!-- Shown to visitors who are not logged in -->
-    <div class="account-actions" id="guestAccountActions">
-        <a href="account/login.html" class="account-login-button">
-            Login
-        </a>
+                <a href="account/signup.html" class="account-signup-button">
+                    Sign Up
+                </a>
+            </div>
 
-        <a href="account/signup.html" class="account-signup-button">
-            Sign Up
-        </a>
-    </div>
+            <div class="account-actions" id="memberAccountActions" hidden>
+                <a href="account/dashboard.html" class="account-dashboard-button">
+                    My Account
+                </a>
 
-    <!-- Shown to customers who are logged in -->
-    <div class="account-actions" id="memberAccountActions" hidden>
-        <a href="account/dashboard.html" class="account-dashboard-button">
-            My Account
-        </a>
+                <button type="button" id="homeSignOut" class="account-logout-button">
+                    Sign Out
+                </button>
+            </div>
 
-        <button type="button" id="homeSignOut" class="account-logout-button">
-            Sign Out
-        </button>
-    </div>
+        </div>
+        <!-- END CUSTOMER ACCOUNT WELCOME -->
 
-</div>
-<!-- END CUSTOMER ACCOUNT WELCOME -->
+        <div class="hero-buttons">
+            <a href="#products" class="primary-button">
+                Shop Collection <span class="button-arrow">↗</span>
+            </a>
 
-
-       <div class="hero-buttons">
-    <a href="#products" class="primary-button">
-        Shop Collection <span class="button-arrow">↗</span>
-    </a>
-
-    <a href="#about" class="secondary-button">
-        Discover More <span class="button-arrow">↗</span>
-    </a>
-</div>
+            <a href="#about" class="secondary-button">
+                Discover More <span class="button-arrow">↗</span>
+            </a>
+        </div>
 
         <div class="hero-stats">
             <div>
@@ -164,17 +195,20 @@
         <div class="floating-label label-bottom">DISCOVER MORE</div>
 
         <div id="three-container"></div>
+
         <div id="mobile-tap-caption">
-    ✦ TAP YOUR SCREEN TO EXPLORE ✦
-</div>
+            ✦ TAP YOUR SCREEN TO EXPLORE ✦
+        </div>
 
-  <div class="hero-caption">
-    <span>01 / TECHNOLOGY COLLECTION</span>
-    <span class="desktop-instruction">MOVE YOUR MOUSE TO EXPLORE</span>
-    </div>
+        <div class="hero-caption">
+            <span>01 / TECHNOLOGY COLLECTION</span>
+            <span class="desktop-instruction">MOVE YOUR MOUSE TO EXPLORE</span>
+        </div>
 
-    <div class="scroll-indicator">
-        SCROLL TO EXPLORE ↓
+        <div class="scroll-indicator">
+            SCROLL TO EXPLORE ↓
+        </div>
+
     </div>
 
 </section>
@@ -202,9 +236,9 @@
             <div class="product-info">
                 <h3>Smartphones</h3>
                 <p>Explore modern mobile devices.</p>
-             <a href="#contact" class="enquire-link">
-    Enquire Now <span class="button-arrow">↗</span>
-</a>
+                <a href="#contact" class="enquire-link">
+                    Enquire Now <span class="button-arrow">↗</span>
+                </a>
             </div>
         </article>
 
@@ -217,8 +251,8 @@
                 <h3>Laptops</h3>
                 <p>Power your productivity.</p>
                 <a href="#contact" class="enquire-link">
-    Enquire Now <span class="button-arrow">↗</span>
-</a>
+                    Enquire Now <span class="button-arrow">↗</span>
+                </a>
             </div>
         </article>
 
@@ -230,9 +264,9 @@
             <div class="product-info">
                 <h3>Tablets</h3>
                 <p>Entertainment and productivity.</p>
-               <a href="#contact" class="enquire-link">
-    Enquire Now <span class="button-arrow">↗</span>
-</a>
+                <a href="#contact" class="enquire-link">
+                    Enquire Now <span class="button-arrow">↗</span>
+                </a>
             </div>
         </article>
 
@@ -245,8 +279,8 @@
                 <h3>Headphones</h3>
                 <p>Experience your favourite sounds.</p>
                 <a href="#contact" class="enquire-link">
-    Enquire Now <span class="button-arrow">↗</span>
-</a>
+                    Enquire Now <span class="button-arrow">↗</span>
+                </a>
             </div>
         </article>
 
@@ -259,8 +293,8 @@
                 <h3>Chargers</h3>
                 <p>Keep your devices powered.</p>
                 <a href="#contact" class="enquire-link">
-    Enquire Now <span class="button-arrow">↗</span>
-</a>
+                    Enquire Now <span class="button-arrow">↗</span>
+                </a>
             </div>
         </article>
 
@@ -272,9 +306,9 @@
             <div class="product-info">
                 <h3>Cables & Cords</h3>
                 <p>Essential everyday connections.</p>
-               <a href="#contact" class="enquire-link">
-    Enquire Now <span class="button-arrow">↗</span>
-</a>
+                <a href="#contact" class="enquire-link">
+                    Enquire Now <span class="button-arrow">↗</span>
+                </a>
             </div>
         </article>
 
@@ -287,8 +321,8 @@
                 <h3>Washing Machines</h3>
                 <p>Smarter solutions for your home.</p>
                 <a href="#contact" class="enquire-link">
-    Enquire Now <span class="button-arrow">↗</span>
-</a>
+                    Enquire Now <span class="button-arrow">↗</span>
+                </a>
             </div>
         </article>
 
@@ -300,9 +334,9 @@
             <div class="product-info">
                 <h3>Air Fryers</h3>
                 <p>Modern kitchen convenience.</p>
-               <a href="#contact" class="enquire-link">
-    Enquire Now <span class="button-arrow">↗</span>
-</a>
+                <a href="#contact" class="enquire-link">
+                    Enquire Now <span class="button-arrow">↗</span>
+                </a>
             </div>
         </article>
 
@@ -314,36 +348,38 @@
             <div class="product-info">
                 <h3>Printers</h3>
                 <p>Reliable office technology.</p>
-              <a href="#contact" class="enquire-link">
-    Enquire Now <span class="button-arrow">↗</span>
-</a>
+                <a href="#contact" class="enquire-link">
+                    Enquire Now <span class="button-arrow">↗</span>
+                </a>
             </div>
         </article>
-    </div>
-</div>
 
-<!-- LIVE PRODUCTS FROM SUPABASE -->
-<section class="live-products-section">
-    <div class="section-heading">
-        <span>AVAILABLE PRODUCTS</span>
-        <h2>Our Latest Products</h2>
-        <p>Explore products available from First Choice Imports.</p>
     </div>
 
-    <div id="liveProductGrid" class="product-grid">
+    <!-- LIVE PRODUCTS FROM SUPABASE -->
+    <section class="live-products-section">
+
+        <div class="section-heading">
+            <span>AVAILABLE PRODUCTS</span>
+            <h2>Our Latest Products</h2>
+            <p>Explore products available from First Choice Imports.</p>
+        </div>
+
+        <div id="liveProductGrid" class="product-grid"></div>
+
+        <p id="liveProductStatus" class="live-product-status">
+            Loading products...
+        </p>
+
+    </section>
+
+    <div id="noResults" class="no-results" style="display: none;">
+        <div class="no-results-icon">⌕</div>
+        <h3>No Products Found</h3>
+        <p>We couldn't find what you're looking for.</p>
+        <span>Try another product name or check your spelling.</span>
     </div>
 
-    <p id="liveProductStatus" class="live-product-status">
-        Loading products...
-    </p>
-</section>
-
-<div id="noResults" class="no-results" style="display: none;">
-    <div class="no-results-icon">⌕</div>
-    <h3>No Products Found</h3>
-    <p>We couldn't find what you're looking for.</p>
-    <span>Try another product name or check your spelling.</span>
-</div>
 </section>
 
 <section class="about-section" id="about">
@@ -371,62 +407,86 @@
     <p>© 2026 First Choice Imports. All rights reserved.</p>
 </footer>
 
-
-
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
     const searchInput = document.getElementById("productSearch");
     const searchButton = document.getElementById("searchButton");
     const clearButton = document.getElementById("clearSearch");
-    const productsSection = document.getElementById("products");
     const noResults = document.getElementById("noResults");
-    const products = document.querySelectorAll(".product-card");
+    const liveProductGrid = document.getElementById("liveProductGrid");
 
     if (!searchInput || !searchButton || !clearButton || !noResults) {
         console.error("Search elements are missing. Check your HTML IDs.");
         return;
     }
 
+    function getAllProducts() {
+        return Array.from(
+            document.querySelectorAll(
+                "#products .product-card, .live-products-section .product-card"
+            )
+        );
+    }
+
     function searchProducts() {
+
         const searchValue = searchInput.value.toLowerCase().trim();
+
+        const products = getAllProducts();
+
         let found = 0;
 
         products.forEach(product => {
-            const productName = product.textContent.toLowerCase();
-            const imageAlt = Array.from(product.querySelectorAll("img"))
-                .map(img => img.alt.toLowerCase())
-                .join(" ");
 
-            const matches = (productName + " " + imageAlt)
-                .includes(searchValue);
+            const productDetails = product.textContent.toLowerCase();
+
+            const imageAlt = Array.from(
+                product.querySelectorAll("img")
+            )
+            .map(img => img.alt.toLowerCase())
+            .join(" ");
+
+            const matches = (
+                productDetails + " " + imageAlt
+            ).includes(searchValue);
 
             product.style.display = matches ? "" : "none";
 
-            if (matches) found++;
+            if (matches) {
+                found++;
+            }
         });
 
-        noResults.style.display = found === 0 ? "block" : "none";
-        clearButton.style.display = searchValue ? "flex" : "none";
+        noResults.style.display =
+            searchValue && found === 0 ? "block" : "none";
+
+        clearButton.style.display =
+            searchValue ? "flex" : "none";
+
+        return products.filter(
+            product => product.style.display !== "none"
+        );
     }
 
     function submitSearch() {
-        searchProducts();
 
-       const firstVisibleProduct = Array.from(products)
-    .find(product => product.style.display !== "none");
+        const matchingProducts = searchProducts();
 
-if (firstVisibleProduct) {
-    firstVisibleProduct.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-} else {
-    noResults.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-}
+        if (matchingProducts.length > 0) {
+
+            matchingProducts[0].scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        } else if (searchInput.value.trim()) {
+
+            noResults.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
     }
 
     searchInput.addEventListener("input", searchProducts);
@@ -434,16 +494,35 @@ if (firstVisibleProduct) {
     searchButton.addEventListener("click", submitSearch);
 
     searchInput.addEventListener("keydown", function(event) {
+
         if (event.key === "Enter") {
             submitSearch();
         }
+
     });
 
     clearButton.addEventListener("click", function() {
+
         searchInput.value = "";
+
         searchProducts();
+
         searchInput.focus();
+
     });
+
+    if (liveProductGrid) {
+
+        const productObserver = new MutationObserver(function() {
+            searchProducts();
+        });
+
+        productObserver.observe(liveProductGrid, {
+            childList: true,
+            subtree: true
+        });
+
+    }
 
     searchProducts();
 
@@ -453,12 +532,50 @@ if (firstVisibleProduct) {
 <script type="module" src="js/store.js"></script>
 <script type="module" src="js/home-account.js"></script>
 
+<!-- SHOPPING CART ITEM COUNTER -->
+<script>
+function updateCartCount() {
+
+    let cart = [];
+
+    try {
+        cart = JSON.parse(
+            localStorage.getItem('firstChoiceCart') || '[]'
+        );
+
+        if (!Array.isArray(cart)) {
+            cart = [];
+        }
+
+    } catch {
+        cart = [];
+    }
+
+    const total = cart.reduce((sum, item) => {
+
+        const quantity = Number(item.quantity);
+
+        return sum + (
+            Number.isInteger(quantity) && quantity > 0
+                ? quantity
+                : 0
+        );
+
+    }, 0);
+
+    const counter = document.getElementById('cartCount');
+
+    if (counter) {
+        counter.textContent = total;
+    }
+}
+
+updateCartCount();
+
+window.addEventListener('storage', updateCartCount);
+
+window.addEventListener('pageshow', updateCartCount);
+</script>
+
 </body>
-
-
-
-
-
-
-
 </html>

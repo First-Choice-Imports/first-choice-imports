@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | First Choice Imports</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080910;
+            color: #f5f6ff;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        header {
+            min-height: 85px;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #54c8ff;
+        }
+
+        header a {
+            color: #54c8ff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        main {
+            width: min(1050px, 90%);
+            margin: 50px auto;
+        }
+
+        h1, h2 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #999eaf;
+            font-size: 14px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .panel {
+            background: #10121e;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .panel h2 {
+            font-size: 20px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #c5cad8;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            background: #080910;
+            border: 1px solid #303447;
+            border-radius: 8px;
+            color: white;
+            font: inherit;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #54c8ff;
+        }
+
+        .form-group input:disabled {
+            opacity: .7;
+            cursor: not-allowed;
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            font-size: 13px;
+        }
+
+        .order-item span:last-child {
+            color: #54c8ff;
+            white-space: nowrap;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 20px;
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .total-row span:last-child {
+            color: #54c8ff;
+        }
+
+        .submit-button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(100deg, #54c8ff, #8875ff);
+            color: #080910;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .submit-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .error {
+            color: #ff8585;
+        }
+
+        .success {
+            color: #70e6a0;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            color: #54c8ff;
+            text-decoration: none;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .notice {
+            color: #999eaf;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 800px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            main {
+                margin: 35px auto;
+            }
+
+            .heading h1 {
+                font-size: 28px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FIRST CHOICE <span>IMPORTS</span></div>
+    <a href="./cart.html">← Back to Cart</a>
+</header>
+
+<main>
+    <div class="heading">
+        <h1>Checkout</h1>
+        <p>Enter your delivery details and review your order.</p>
+    </div>
+
+    <div id="pageMessage" class="message"></div>
+
+    <div class="checkout-layout" id="checkoutContent">
+
+        <section class="panel">
+            <h2>Delivery Information</h2>
+
+            <form id="checkoutForm">
+
+                <div class="form-group">
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerEmail">Email Address</label>
+                    <input type="email" id="customerEmail" disabled required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveryAddress">Delivery Address</label>
+                    <textarea id="deliveryAddress"
+                        placeholder="Enter your complete delivery address"
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="submit-button" id="placeOrderButton">
+                    Place Order
+                </button>
+
+                <p class="notice">
+                    Your order will be recorded as pending. Payment and delivery
+                    arrangements will be handled separately.
+                </p>
+
+            </form>
+        </section>
+
+        <aside class="panel">
+            <h2>Your Order</h2>
+
+            <div id="orderItems">
+                Loading your order...
+            </div>
+
+            <div class="total-row">
+                <span>Total</span>
+                <span id="orderTotal">₦0.00</span>
+            </div>
+
+            <a href="./cart.html" class="back-link">
+                Edit Shopping Cart
+            </a>
+        </aside>
+
+    </div>
+</main>
+
+<script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const checkoutForm = document.getElementById('checkoutForm');
+    const pageMessage = document.getElementById('pageMessage');
+    const orderItemsContainer = document.getElementById('orderItems');
+    const orderTotal = document.getElementById('orderTotal');
+    const placeOrderButton = document.getElementById('placeOrderButton');
+
+    let currentUser = null;
+    let cartProducts = [];
+
+    function formatPrice(price) {
+        return new Intl.NumberFormat('en-NG', {
+            style: 'currency',
+            currency: 'NGN',
+            maximumFractionDigits: 2
+        }).format(Number(price));
+    }
+
+    function getCart() {
+        try {
+            const cart = JSON.parse(
+                localStorage.getItem('firstChoiceCart') || '[]'
+            );
+
+            return Array.isArray(cart) ? cart : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function showMessage(message, type = 'error') {
+        pageMessage.textContent = message;
+        pageMessage.className = `message ${type}`;
+    }
+
+    async function initializeCheckout() {
+        const { data: { user }, error: authError } =
+            await supabase.auth.getUser();
+
+        if (authError || !user) {
+            document.getElementById('checkoutContent').innerHTML = `
+                <section class="panel">
+                    <h2>Sign In Required</h2>
+                    <p>Please sign in to your customer account before placing an order.</p>
+                    <a class="submit-button"
+                        style="display:block;text-align:center;text-decoration:none;margin-top:20px"
+                        href="./account/login.html">
+                        Sign In
+                    </a>
+                </section>
+            `;
+            return;
+        }
+
+        currentUser = user;
+
+        document.getElementById('customerEmail').value = user.email || '';
+
+        const { data: profile, error: profileError } = await supabase
+            .from('customers')
+            .select('full_name, phone')
+            .eq('id', user.id)
+            .maybeSingle();
+
+        // Customer profile details are optional.
+        // The customer can enter them manually if no profile exists.
+        if (!profileError && profile) {
+            document.getElementById('customerName').value =
+                profile.full_name || '';
+
+            document.getElementById('customerPhone').value =
+                profile.phone || '';
+        }
+
+        await loadOrder();
+    }
+
+    async function loadOrder() {
+        const savedCart = getCart();
+
+        const validItems = savedCart.filter(item =>
+            item &&
+            typeof item.id === 'string' &&
+            Number.isInteger(item.quantity) &&
+            item.quantity > 0
+        );
+
+        const ids = [...new Set(validItems.map(item => item.id))];
+
+        if (!ids.length) {
+            showMessage('Your shopping cart is empty.');
+            orderItemsContainer.textContent = 'No products in your cart.';
+            placeOrderButton.disabled = true;
+            return;
+        }
+
+        const { data, error } = await supabase
+            .from('products')
+            .select('id, name, price, stock_quantity, is_published')
+            .in('id', ids)
+            .eq('is_published', true);
+
+        if (error) {
+            showMessage('Unable to load your order. Please refresh the page.');
+            placeOrderButton.disabled = true;
+            console.error(error);
+            return;
+        }
+
+        cartProducts = validItems.map(saved => {
+            const product = (data || []).find(item => item.id === saved.id);
+
+            if (!product) return null;
+
+            return {
+                id: product.id,
+                name: product.name,
+                price: Number(product.price),
+                stock_quantity: Number(product.stock_quantity),
+                quantity: saved.quantity
+            };
+        }).filter(Boolean);
+
+        const unavailable = cartProducts.find(item =>
+            item.quantity > item.stock_quantity ||
+            item.stock_quantity <= 0
+        );
+
+        if (unavailable) {
+            showMessage(
+                `${unavailable.name} does not have enough stock. Please update your cart.`
+            );
+            placeOrderButton.disabled = true;
+            return;
+        }
+
+        if (!cartProducts.length) {
+            showMessage('Your cart has no available products.');
+            placeOrderButton.disabled = true;
+            return;
+        }
+
+        renderOrder();
+    }
+
+    function renderOrder() {
+        let total = 0;
+
+        orderItemsContainer.innerHTML = cartProducts.map(item => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+
+            return `
+                <div class="order-item">
+                    <span>${item.name} × ${item.quantity}</span>
+                    <span>${formatPrice(itemTotal)}</span>
+                </div>
+            `;
+        }).join('');
+
+        orderTotal.textContent = formatPrice(total);
+    }
+
+    checkoutForm.addEventListener('submit', async event => {
+        event.preventDefault();
+
+        if (!currentUser || !cartProducts.length) return;
+
+        const customerName =
+            document.getElementById('customerName').value.trim();
+
+        const phone =
+            document.getElementById('customerPhone').value.trim();
+
+        const deliveryAddress =
+            document.getElementById('deliveryAddress').value.trim();
+
+        if (!customerName || !phone || !deliveryAddress) {
+            showMessage('Please complete all delivery information.');
+            return;
+        }
+
+        placeOrderButton.disabled = true;
+        placeOrderButton.textContent = 'Placing Order...';
+        showMessage('');
+
+        try {
+            placeOrderButton.disabled = false;
+            // Recheck current product prices and stock before saving.
+await loadOrder();
+
+if (!cartProducts.length) {
+    throw new Error(
+        'Your cart is empty or its products are unavailable.'
+    );
+}
+
+const stockProblem = cartProducts.find(item =>
+    item.quantity > item.stock_quantity ||
+    item.stock_quantity <= 0
+);
+
+if (stockProblem) {
+    throw new Error(
+        `${stockProblem.name} does not have enough stock.`
+    );
+}
+
+            const total = cartProducts.reduce(
+                (sum, item) => sum + item.price * item.quantity,
+                0
+            );
+
+            const orderItems = cartProducts.map(item => ({
+                product_id: item.id,
+                name: item.name,
+                price: item.price,
+                quantity: item.quantity
+            }));
+
+            const { error } = await supabase
+                .from('orders')
+                .insert([{
+                    customer_name: customerName,
+                    email: currentUser.email,
+                    phone: phone,
+                    delivery_address: deliveryAddress,
+                    order_items: orderItems,
+                    total_amount: total,
+                    status: 'pending'
+                }]);
+
+            if (error) throw error;
+
+            localStorage.removeItem('firstChoiceCart');
+
+            document.getElementById('checkoutContent').innerHTML = `
+                <section class="panel" style="grid-column:1/-1;text-align:center;padding:50px 25px">
+                    <div style="font-size:55px;margin-bottom:20px">✓</div>
+                    <h2 style="color:#70e6a0">Order Placed Successfully!</h2>
+                    <p style="color:#b8bdcc;line-height:1.8;margin-top:15px">
+                        Thank you for shopping with First Choice Imports.
+                        Your order has been received and is awaiting confirmation.
+                    </p>
+                    <a href="./account/dashboard.html#myOrders"
+                        class="submit-button"
+                        style="display:block;text-decoration:none;margin-top:25px">
+                        View My Orders
+                    </a>
+                    <a href="./index.html" class="back-link">
+                        Continue Shopping
+                    </a>
+                </section>
+            `;
+
+        } catch (error) {
+            console.error('Checkout error:', error);
+            showMessage(error.message || 'Unable to place your order. Please try again.');
+            placeOrderButton.disabled = false;
+            placeOrderButton.textContent = 'Place Order';
+        }
+    });
+
+    initializeCheckout();
+</script>
+
+</body>
+</html>
